@@ -5,6 +5,7 @@
   "owner": {
     "name": "UCSC ITS"
   },
+  "allowCrossMarketplaceDependenciesOn": ["agent-mixins"],
   "plugins": [
     {
       "name": "ucsc-wp-block-dev",
