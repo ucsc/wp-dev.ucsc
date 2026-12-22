@@ -106,24 +106,28 @@ building/driving — do not rely on cwd autodetection.
 encodes the workflows for block development in this repo. Prefer it over
 rediscovering commands:
 
-- Skills: `hub` (inventory), `develop` (`feature`/`fix`), `run` (launch & drive),
-  `validate` (`php`/`jest`/`e2e`/`all`), `verify` (live behavior), `review`,
-  `feedback`, and `maintainer` (maintains the plugin itself).
-- **`skills/run/driver.sh`** is the canonical wrapper for the Docker lifecycle —
+- Skills: `wp-hub` (inventory), `wp-develop` (`feature`/`fix`), `wp-run` (launch & drive),
+  `wp-validate` (`php`/`jest`/`e2e`/`all`), `wp-verify`, `wp-review`,
+  `wp-feedback`, and `wp-maintainer`. Additional workflows include `wp-audit`,
+  `wp-log-analysis`, `wp-release`, `wp-security`, `wp-spec`, `wp-standup`,
+  and `wp-user-docs`.
+- **`skills/wp-run/driver.sh`** is the canonical wrapper for the Docker lifecycle —
   `driver.sh all|inspect|build|launch|smoke|drive <URL>|down`. Pass
   `UCSC_PLUGIN=ucsc-blocks|ucsc-gutenberg-blocks` to pick the plugin; the `drive`
   phase runs headless Chrome and captures post-JS DOM + console errors
   (`UCSC_SHOT=<path>` for a screenshot).
 - The **block target** (which block to work on) is a persistent session value
   reused across skills; resolution and scripts live under
-  `skills/develop/scripts/` and `skills/develop/references/`.
+  `skills/wp-develop/scripts/` and `skills/wp-develop/references/`.
 - Governance is ADR-driven in `.claude/plugins/ucsc-wp-block-dev/docs/adr/`
   (`index.md`), with `implements:` markers tying skills/scripts to ADRs and a
   pytest suite that tests the plugin itself. Run it via
-  `skills/maintainer/scripts/run-self-test.sh`.
+  `skills/wp-maintainer/scripts/run-self-test.sh`.
 
 ## Shell
 
 Developer shell is macOS **zsh** with system **bash 3.2** — invoke scripts via
 `bash <script>`, avoid bash-4-only syntax (`${var,,}`, `declare -A`, `&>>`,
 `|&`), and don't put inline `#` comments in commands handed to the user.
+In zsh, `"$t:templates/x"` is read as the `:t` modifier; write `"${t}:path"`
+(e.g. `git show "${tag}:file"`).

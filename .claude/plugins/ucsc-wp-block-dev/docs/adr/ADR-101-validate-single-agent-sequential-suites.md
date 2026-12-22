@@ -53,7 +53,7 @@ exists in the stack.
 
    | Suite | Canonical command |
    |---|---|
-   | PHP | `bash .claude/plugins/ucsc-wp-block-dev/skills/validate/validate-php.sh` |
+   | PHP | `bash .claude/plugins/ucsc-wp-block-dev/skills/wp-validate/validate-php.sh` |
    | Jest | `npm test --ci` run in `plugins/ucsc-blocks/` on the host |
    | E2E | `bash plugins/ucsc-blocks/tests/e2e/run-e2e.sh` |
 

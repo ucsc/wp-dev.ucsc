@@ -28,7 +28,7 @@ change to its hidden visibility.
 ## Decision
 
 Move `retrospective` from `skills/retrospective/` to
-`skills/maintainer/retrospective/` as a `maintainer` sub-skill (ADR-081).
+`skills/wp-maintainer/retrospective/` as a `maintainer` sub-skill (ADR-081).
 
 - `maintainer/SKILL.md` references `retrospective/SKILL.md` from a
   `## Sub-workflows` section (extends ADR-032).

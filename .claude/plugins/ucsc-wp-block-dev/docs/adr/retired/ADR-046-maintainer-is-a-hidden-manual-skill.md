@@ -23,7 +23,7 @@ At the same time, maintainers still need a direct way to invoke it.
 
 ## Decision
 
-Keep `skills/maintainer/SKILL.md` as a live skill so typing `maintainer`
+Keep `skills/wp-maintainer/SKILL.md` as a live skill so typing `maintainer`
 directly can still invoke it. Remove it from public workflow tables in README,
 `map`, and the maintainer slide deck. Document it as a hidden manual skill.
 

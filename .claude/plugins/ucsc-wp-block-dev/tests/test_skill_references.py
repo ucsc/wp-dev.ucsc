@@ -12,7 +12,7 @@ import subprocess
 from pathlib import Path
 
 PLUGIN_ROOT = Path(__file__).resolve().parent.parent
-CHECKER = PLUGIN_ROOT / "skills" / "maintainer" / "scripts" / "check-skill-references.sh"
+CHECKER = PLUGIN_ROOT / "skills" / "wp-maintainer" / "scripts" / "check-skill-references.sh"
 SKILLS_DIR = PLUGIN_ROOT / "skills"
 
 

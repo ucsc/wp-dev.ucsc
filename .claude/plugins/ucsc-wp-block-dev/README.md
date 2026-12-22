@@ -3,7 +3,7 @@
 
 Claude Code plugin for developing the `ucsc-gutenberg-blocks` WordPress plugin at UCSC ITS.
 
-Install it with the steps below, then type `hub` (`:hub`) inside Claude Code to
+Install it with the steps below, then type `wp-hub` (`:wp-hub`) inside Claude Code to
 list the available skills. For a guided tour of every skill and the plugin's
 design, see the companion slide deck.
 
@@ -21,7 +21,7 @@ UCSC_WP_BLOCK_DEV_GUIDE_DOC_URL=https://docs.google.com/document/d/<GUIDE_DOCUME
 Copy each URL from the corresponding Google Doc while it is open. The URL is a
 destination identifier, not an authentication credential. The publishing
 account must separately have edit access to each document through one of the
-credential locations described in `skills/maintainer/references/publish.md`.
+credential locations described in `skills/wp-maintainer/references/publish.md`.
 
 The publishing scripts load `.env` automatically. To use another file, set
 `UCSC_WP_BLOCK_DEV_ENV_FILE=/absolute/path/to/private.env`. When a required URL
@@ -52,7 +52,7 @@ and skill names. Use “WordPress” only in human-facing names and prose.
 
 Start with a target, describe the goal in ordinary language, and optionally
 include a Jira key or URL. Claude routes to the right skill from each skill's
-description; type `hub` (`:hub`) to list what's available, or invoke a skill
+description; type `wp-hub` (`:wp-hub`) to list what's available, or invoke a skill
 directly.
 
 Although built for Claude Code, the same skills can be driven by natural-language
@@ -64,20 +64,27 @@ skill set (ADR-080).
 
 ```text
 skills
-├─ hub         [block]                                   — list skills and set an optional session block target
-├─ develop     [feature|fix] [block] [request]           — add or modify WordPress block code
+├─ wp-hub           [block]                                      — list skills and set an optional session block target
+├─ wp-develop       [feature|fix] [block] [request]              — add or modify WordPress block code
 │  ├─ feature  [block] [request]  — implement planned block behavior
 │  └─ fix      [block] [problem]  — diagnose and repair a block defect
-├─ feedback    [bug|idea|question] [note]                — report a bug or idea about the plugin skills
-├─ review      [target] [focus]                          — review code for bugs, security, a11y, and tests
-├─ run         [block] [change|URL]                      — launch and drive wp-dev.ucsc
-├─ validate    [php|jest|e2e|all] [create|run] [target]  — create or run automated test suites
+├─ wp-feedback      [bug|idea|question] [note]                   — report a bug or idea about the plugin skills
+├─ wp-review        [target] [focus]                             — review code for bugs, security, a11y, and tests
+├─ wp-run           [block] [change|URL]                         — launch and drive wp-dev.ucsc
+├─ wp-validate      [php|jest|e2e|all] [create|run] [target]     — create or run automated test suites
 │  ├─ php   [create|run] [target]  — create or run PHP tests
 │  ├─ jest  [create|run] [target]  — create or run Jest tests
 │  ├─ e2e   [create|run] [target]  — create or run browser-driven tests
 │  └─ all   [block]                — run PHP, Jest, and E2E sequentially
-├─ verify      [block] [criterion]                       — confirm a change in the running app
-└─ maintainer  [mode] [submode|target]                   — maintain this plugin package
+├─ wp-verify        [block] [criterion]                          — confirm a change in the running app
+├─ wp-audit         [full|bug-hunt|tools] [scope]                — Audit an entire WordPress repository or find one verified bug; use wp-review for a di
+├─ wp-release       [report|audit|integration] [from] [to]       — Report, audit, or integration-test the changes between WordPress release refs
+├─ wp-spec          [sync|tests] [block or scope]                — Create, compare, or reconcile a WordPress block specification and its implementation
+├─ wp-security      [scanner output|CVE|target]                  — Triage WordPress dependency scanner findings and known CVEs with evidence of exposure
+├─ wp-user-docs     [check|suggest|adopt|mark-published] [file]  — Check or prepare WordPress editor and administrator documentation for a requested cha
+├─ wp-log-analysis  [log file|output|request]                    — Summarize a WordPress build, test, Docker, PHP or runtime log and identify the next d
+├─ wp-standup       [date|status request]                        — Prepare an evidence-based stand-up or portfolio status from journals, sessions, ticke
+└─ wp-maintainer    [mode] [submode|target]                      — maintain this plugin package
    ├─ backlog                                           — build the personal and unimplemented-ADR backlog
    ├─ adr        [action] [ADR|decision]                — author, retire, inspect, and reconcile ADRs
    ├─ skill      [action] [name|candidate]              — maintain plugin skills, references, scripts, and inventory
@@ -97,50 +104,50 @@ skills
    └─ all                                               — run the deterministic maintainer health checks
 ```
 
-`run` and `verify` follow the bundled Claude Code v2.1.145+ contract. The
-recorded recipe in this plugin plays the role of `/run-skill-generator`: `run`
-launches and drives the app, `verify` confirms a supplied change against the
-running app, and `validate` remains the PHP/Jest/e2e suite workflow.
+`wp-run` and `wp-verify` follow the bundled Claude Code v2.1.145+ contract. The
+recorded recipe in this plugin plays the role of `/run-skill-generator`: `wp-run`
+launches and drives the app, `wp-verify` confirms a supplied change against the
+running app, and `wp-validate` remains the PHP/Jest/e2e suite workflow.
 
 `develop/references/issue-context.md` provides shared Jira and issue
-normalization guidance for `develop`, `develop feature`, and `develop fix`.
+normalization guidance for `wp-develop`, `wp-develop feature`, and `wp-develop fix`.
 
 Domain guidance for `ucsc-gutenberg-blocks` is intentionally hidden from the
 top-level skill list and lives at `develop/references/domain-blocks.md`.
 
 Block-specific guidance lives under `develop/references/targets/`. The
-`develop` workflow requires a target and loads only the selected target
+`wp-develop` workflow requires a target and loads only the selected target
 reference.
 
-Use `maintainer` when you need to validate structure, run plugin self-tests,
+Use `wp-maintainer` when you need to validate structure, run plugin self-tests,
 review or promote contributed skills, verify ADR consistency, or check skill
 reference integrity. The skill is user-invocable only; model auto-invocation is disabled.
-Use `maintainer self-test` for this Claude plugin's pytest contracts and
+Use `wp-maintainer self-test` for this Claude plugin's pytest contracts and
 deterministic best-practice checks; it does not test WordPress block targets or
 the GUI app.
 
-Use `maintainer training <goal>` to compare a focused local target with selected
+Use `wp-maintainer training <goal>` to compare a focused local target with selected
 Anthropic plugin or skill examples. Training can return a study report or, when
 requested, enrich local skills, references, scripts, and tests. It never
 executes or vendors upstream code merely for inspection.
 
-The maintainer's durable entry points are `maintainer backlog`, `maintainer
-adr`, `maintainer skill`, `maintainer training`, and `maintainer retro`.
-Use `maintainer skill` for skill details, reviews, contribution promotion, and
-inventory synchronization. Use `maintainer retro` to capture session lessons
+The maintainer's durable entry points are `wp-maintainer backlog`, `maintainer
+adr`, `wp-maintainer skill`, `wp-maintainer training`, and `wp-maintainer retro`.
+Use `wp-maintainer skill` for skill details, reviews, contribution promotion, and
+inventory synchronization. Use `wp-maintainer retro` to capture session lessons
 through the hidden retrospective sub-workflow.
 
-Retrospectives are a hidden `maintainer` sub-workflow at
-`maintainer/retrospective`. Reach them through `maintainer retro`, or by
+Retrospectives are a hidden `wp-maintainer` sub-workflow at
+`maintainer/retrospective`. Reach them through `wp-maintainer retro`, or by
 describing the goal at the end of a fix, feature, review, or run session, when
 lessons should be saved into skill references (ADR-083).
 
 Use the maintainer `docs` reference at
 `maintainer/references/generate-docs.md` to regenerate portable
 Markdown artifacts before copying the guide or deck into Google Docs or
-Confluence. Use `maintainer docs` for regeneration, `maintainer docs check` to
+Confluence. Use `wp-maintainer docs` for regeneration, `wp-maintainer docs check` to
 detect (via a git source hash) whether the artifacts are stale, and
-`maintainer docs publish` to publish both slides and guide by default; name
+`wp-maintainer docs publish` to publish both slides and guide by default; name
 `guide` or `slides` only to publish one. `deck` remains a compatibility alias.
 `generate-docs` and `publish` remain legacy
 aliases for `docs` and `docs publish`.
@@ -152,7 +159,7 @@ This plugin is intentionally scoped to UCSC **block** development in
 target — site-wide performance/query auditing, security hardening, plugin/theme
 architecture, and WordPress coding standards — install the optional,
 MIT-licensed companion skillset by Elvis Marin (`elvismdev`). It complements
-`review`/`validate` without overlapping their block scope (ADR-104):
+`wp-review`/`wp-validate` without overlapping their block scope (ADR-104):
 
 - **`claude-wordpress-skills`** — https://github.com/elvismdev/claude-wordpress-skills
   - `wp-performance-review` (active) — DB query, caching/transient, N+1,
@@ -193,8 +200,8 @@ contrib/proposals/<skill-name>.md
 ```
 
 Use `contrib/proposals/TEMPLATE.md` for suggestions. A maintainer reviews
-candidates with `maintainer skill review-contrib <candidate>` and owns final
-integration through `maintainer skill promote <candidate>`. Drafts under
+candidates with `wp-maintainer skill review-contrib <candidate>` and owns final
+integration through `wp-maintainer skill promote <candidate>`. Drafts under
 `contrib/` are not discovered or invoked as plugin skills.
 
 ## Plugin location
@@ -203,21 +210,36 @@ integration through `maintainer skill promote <candidate>`. Drafts under
 
 ## Local development
 
-See the `run` skill for the recorded setup and launch recipe, `verify` for live
-behavior checks, and `validate` for automated tests. The environment README owns
+For plugin development, use the local marketplace registration or load this
+checkout for one session with `claude --plugin-dir .claude/plugins/ucsc-wp-block-dev`.
+Run `/reload-plugins` in Claude Code after changing skills or the manifest. The
+`wp-maintainer` helper checks both the WordPress and Laravel source-backed
+marketplace registrations:
+
+```bash
+python3 .claude/plugins/ucsc-wp-block-dev/skills/wp-maintainer/scripts/source-links.py
+```
+
+Add `--repair` to install or enable a missing registration. The helper refuses
+to overwrite an unexpected source or change its scope. WordPress is checked at
+local scope for this checkout; Laravel is checked at user scope. This is a
+developer setup and does not require editing the marketplace cache.
+
+See the `wp-run` skill for the recorded setup and launch recipe, `wp-verify` for live
+behavior checks, and `wp-validate` for automated tests. The environment README owns
 clean setup; the product plugin README owns its test commands.
 
-For the routine lifecycle, the `run`, `verify`, and `validate` skills ship a token-frugal driver that runs a whole phase in a single call and prints a compact PASS/FAIL summary (verbose output goes to a logfile it names on exit):
+For the routine lifecycle, the `wp-run`, `wp-verify`, and `wp-validate` skills ship a token-frugal driver that runs a whole phase in a single call and prints a compact PASS/FAIL summary (verbose output goes to a logfile it names on exit):
 
 ```bash
 # Build + launch + smoke in one call (inspect → build → launch → smoke)
-bash .claude/plugins/ucsc-wp-block-dev/skills/run/driver.sh all
+bash .claude/plugins/ucsc-wp-block-dev/skills/wp-run/driver.sh all
 
 # Deterministic pre-checks for a change (plugin active, build fresh, block registered)
-bash .claude/plugins/ucsc-wp-block-dev/skills/verify/driver.sh <block-slug>
+bash .claude/plugins/ucsc-wp-block-dev/skills/wp-verify/driver.sh <block-slug>
 
 # Run PHP and Jest automated test suites in Docker
-bash .claude/plugins/ucsc-wp-block-dev/skills/validate/validate-php.sh all
+bash .claude/plugins/ucsc-wp-block-dev/skills/wp-validate/validate-php.sh all
 ```
 
 The raw commands below are the underlying steps those drivers automate:
@@ -311,7 +333,7 @@ You can combine multiple `--plugin-dir` flags to load several plugins at once.
 
 ### Validate the plugin
 
-Maintenance and validation run through the `maintainer` skill (see ADR-004).
+Maintenance and validation run through the `wp-maintainer` skill (see ADR-004).
 Deterministic checks run locally; Anthropic's `plugin-dev:plugin-validator`
 agent remains an opt-in qualitative second tier.
 
@@ -327,11 +349,11 @@ Install the companion plugin when Tier 2 review is wanted:
 
 Then run validation from Claude Code:
 
-Use the `maintainer` skill with the `validate` operation.
+Use the `wp-maintainer` skill with the `wp-validate` operation.
 
 Or run the full check (tests + validation):
 
-Use the `maintainer` skill with the `all` operation.
+Use the `wp-maintainer` skill with the `all` operation.
 
 The `all` flow runs `self-test`, then `check-references`, which enforces ADR-032
 — every supporting file under a skill directory must be linked from that
@@ -340,7 +362,7 @@ skill's `SKILL.md`. The pytest suite enforces the same invariant.
 Run the complete plugin self-test with:
 
 ```bash
-bash .claude/plugins/ucsc-wp-block-dev/skills/maintainer/scripts/run-self-test.sh
+bash .claude/plugins/ucsc-wp-block-dev/skills/wp-maintainer/scripts/run-self-test.sh
 ```
 
 To validate without the skill, ask Claude to "validate the plugin at `.claude/plugins/ucsc-wp-block-dev`" — it will launch the `plugin-dev:plugin-validator` agent. Run the bundled tests directly with:

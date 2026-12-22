@@ -21,20 +21,20 @@ in-flight multi-environment work (ADR-105 phases, partly uncommitted).
 ## 1. Bugs (self-test failures)
 
 ### 1.1 Broken link in validate skill
-`skills/validate/SKILL.md:72` links `references/environments.md`, which does not
-exist under `skills/validate/`. The file lives at
-`skills/run/references/environments.md`.
-Fix: change the link to `../run/references/environments.md` (kept as a shared
+`skills/wp-validate/SKILL.md:72` links `references/environments.md`, which does not
+exist under `skills/wp-validate/`. The file lives at
+`skills/wp-run/references/environments.md`.
+Fix: change the link to `../wp-run/references/environments.md` (kept as a shared
 run-owned reference per ADR-068), or add a thin
-`skills/validate/references/environments.md` pointer.
+`skills/wp-validate/references/environments.md` pointer.
 
 ### 1.2 Hub skill tree drifted
-`sync-inventory.sh --check` reports `skills/hub/SKILL.md` public workflows tree
+`sync-inventory.sh --check` reports `skills/wp-hub/SKILL.md` public workflows tree
 out of sync (everything else in sync).
-Fix: `bash skills/maintainer/scripts/sync-inventory.sh --write`.
+Fix: `bash skills/wp-maintainer/scripts/sync-inventory.sh --write`.
 
 ### 1.3 Stub drivers violate the script CLI contract
-`skills/run/drivers/local.sh` and `skills/run/drivers/wp-env.sh` exit 1 on
+`skills/wp-run/drivers/local.sh` and `skills/wp-run/drivers/wp-env.sh` exit 1 on
 `--help` and print no `Usage:` line, failing
 `tests/test_script_cli_contracts.py`. `wp-dev-ucsc.sh` and `generic-byo.sh`
 pass.
@@ -54,8 +54,8 @@ its skill's SKILL.md. Unreferenced:
 Fix: reference `drivers/` (one line pointing at `references/environments.md`
 which already documents them), `examples/env-invocations.md`,
 `lib/test-detect-environment.sh`, and `test-regression-wp-dev-ucsc.sh` from
-`skills/run/SKILL.md`; reference `validate-jest.sh` / `validate-e2e.sh` from
-`skills/validate/SKILL.md` (it currently names only `validate-php.sh`).
+`skills/wp-run/SKILL.md`; reference `validate-jest.sh` / `validate-e2e.sh` from
+`skills/wp-validate/SKILL.md` (it currently names only `validate-php.sh`).
 `references/environment.md` — see 2.1: retire instead of referencing.
 
 ---
@@ -63,7 +63,7 @@ which already documents them), `examples/env-invocations.md`,
 ## 2. Inconsistencies
 
 ### 2.1 `environment.md` vs `environments.md` (run references)
-`skills/run/references/environment.md` (singular, wp-dev.ucsc-only, carries
+`skills/wp-run/references/environment.md` (singular, wp-dev.ucsc-only, carries
 `implements: ADR-002-RUN-WP-DEV`) is largely superseded by the new
 `environments.md` (multi-runtime, ADR-105). Two nearly-identically-named docs in
 one directory is a trap for both humans and Claude.
@@ -111,10 +111,10 @@ find it, and the sync/reference machinery ignores root docs.
 Fix: link it from `README.md` ("Installation" section).
 
 ### 2.6 Uncommitted mode-only changes
-`skills/validate/validate-e2e.sh` and `validate-jest.sh` have uncommitted
+`skills/wp-validate/validate-e2e.sh` and `validate-jest.sh` have uncommitted
 `100644 → 100755` chmod changes. These are correct (executables should have the
 bit; the best-practices checker enforces this) — worth committing with the rest
-of the phase-3 work. Same checker warns `skills/validate/examples/jest-test.js`
+of the phase-3 work. Same checker warns `skills/wp-validate/examples/jest-test.js`
 lacks the execute bit; since it's an example (content, not an executable), the
 cleaner fix is arguably to teach the checker to skip `examples/`, but chmod +x
 is the zero-code fix.
@@ -126,7 +126,7 @@ is the zero-code fix.
 | File | Status | Recommendation |
 |---|---|---|
 | `scripts/healthcheck.py`, `scripts/healthcheck.sh` | unused, drifted duplicates of `tests/` pair | delete |
-| `skills/run/references/environment.md` | superseded by `environments.md` | merge + delete (2.1) |
+| `skills/wp-run/references/environment.md` | superseded by `environments.md` | merge + delete (2.1) |
 | `scripts/__pycache__/check_adr_implements*.pyc` etc. | stale local bytecode (incl. from a since-renamed module); gitignored but on disk | delete locally; harmless |
 | `.pytest_cache/`, `tests/__pycache__/` | gitignored local artifacts | no action (verify marketplace packaging excludes them) |
 | `contrib/`, `PORTABLE-PATTERNS.md`, `WORKFLOW-LIST.md` | referenced (ADRs/maintainer refs) | keep |
@@ -138,12 +138,12 @@ reference-checker discipline is working.
 
 ## 4. Script clashes / overlaps
 
-- **`skills/run/driver.sh` vs `skills/verify/driver.sh`** — same filename, two
+- **`skills/wp-run/driver.sh` vs `skills/wp-verify/driver.sh`** — same filename, two
   skills. Not duplicates (run = lifecycle router, verify = deterministic
   runtime substrate) and verify's header says so, but the shared name invites
   the wrong invocation from a model that has both paths in context. Consider
   renaming verify's to `verify-driver.sh` or `runtime-check.sh`. Low priority.
-- **`skills/run/block-doctor.sh` + `helpers/block-doctor.php`**, and the
+- **`skills/wp-run/block-doctor.sh` + `helpers/block-doctor.php`**, and the
   `seed-*.sh` → `helpers/seed-*.php` pairs are a deliberate wrapper pattern —
   fine.
 - **run skill root sprawl** — `run/` mixes root-level executables
@@ -159,11 +159,11 @@ reference-checker discipline is working.
 
 ## 5. Token reduction
 
-- **`skills/maintainer/SKILL.md` — 2,812 body words (~3.7k tokens)**. Its own
+- **`skills/wp-maintainer/SKILL.md` — 2,812 body words (~3.7k tokens)**. Its own
   best-practices checker warns. Biggest single win: move mode detail
   (docs/publish/adr/skill submode walkthroughs) into the existing
   `references/*.md`, keeping SKILL.md as a mode router. Target < 1,500 words.
-- **`skills/develop/SKILL.md` — 1,544 words** while feature/fix sub-skills also
+- **`skills/wp-develop/SKILL.md` — 1,544 words** while feature/fix sub-skills also
   carry their own bodies (559 / 1,248). Audit for content repeated across the
   three (target resolution, branch warnings) and hoist to one shared reference.
 - **Frontmatter descriptions load every session** for all 10 skills.
@@ -223,7 +223,7 @@ Items 1–6 were applied; `run-self-test.sh` now reports **PASS (136 passed, 3
 skipped, 0 failed)**. Specifics:
 
 - `sync-inventory.sh --write` regenerated the hub public workflows tree.
-- `validate/SKILL.md`: link fixed to `../run/references/environments.md`; all
+- `validate/SKILL.md`: link fixed to `../wp-run/references/environments.md`; all
   three validators (`validate-php.sh`, `validate-jest.sh`, `validate-e2e.sh`)
   now referenced.
 - `--help` (Usage + exit 0) added to `drivers/local.sh`, `drivers/wp-env.sh`,

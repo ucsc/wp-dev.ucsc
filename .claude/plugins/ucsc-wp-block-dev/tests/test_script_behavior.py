@@ -11,7 +11,7 @@ import subprocess
 from pathlib import Path
 
 PLUGIN_ROOT = Path(__file__).resolve().parent.parent
-SCRIPTS = PLUGIN_ROOT / "skills" / "maintainer" / "scripts"
+SCRIPTS = PLUGIN_ROOT / "skills" / "wp-maintainer" / "scripts"
 
 
 def _run_backlog(worklist: Path, cache_dir: Path) -> str:
@@ -89,7 +89,7 @@ def test_token_usage_is_recorded_and_reported_per_user_cache(tmp_path):
     script = SCRIPTS / "token-usage.py"
 
     append = subprocess.run(
-        ["python3", str(script), "append", "validate", "test entry"],
+        ["python3", str(script), "append", "wp-validate", "test entry"],
         capture_output=True,
         text=True,
         cwd=str(PLUGIN_ROOT),

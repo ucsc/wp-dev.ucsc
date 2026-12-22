@@ -10,10 +10,10 @@ date: 2026-06-26
 
 The plugin produces two companion published documents:
 
-- **Guide** — a Google Doc generated from `skills/maintainer/references/generate-docs-main.md`,
+- **Guide** — a Google Doc generated from `skills/wp-maintainer/references/generate-docs-main.md`,
   published via `publish-docs.sh`. Intended for day-to-day install and use reference.
 - **Slides** — a Google Doc rendered from the Marp deck at
-  `skills/maintainer/assets/ucsc-wp-block-dev-presentation.md`, published via the same
+  `skills/wp-maintainer/assets/ucsc-wp-block-dev-presentation.md`, published via the same
   script. Intended as a guided tour of every skill.
 
 Both documents already mention the other in prose but without a navigable link:

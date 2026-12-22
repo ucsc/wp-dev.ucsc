@@ -22,22 +22,22 @@ the maintainer workflow that already owns validation and publishing.
 
 Move documentation generation guidance to:
 
-`skills/maintainer/references/generate-docs/generate-docs.md`
+`skills/wp-maintainer/references/generate-docs/generate-docs.md`
 
 Move its script and generated assets under:
 
-`skills/maintainer/references/generate-docs/`
+`skills/wp-maintainer/references/generate-docs/`
 
 The `maintainer` skill owns and indexes the reference. Documentation
 regeneration is available as the `maintainer generate-docs` operation. The
 operation runs:
 
 ```bash
-bash .claude/plugins/ucsc-wp-block-dev/skills/maintainer/references/generate-docs/scripts/regenerate.sh
+bash .claude/plugins/ucsc-wp-block-dev/skills/wp-maintainer/references/generate-docs/scripts/regenerate.sh
 ```
 
 The script writes generated Markdown artifacts under
-`skills/maintainer/references/generate-docs/assets/` and does not publish or
+`skills/wp-maintainer/references/generate-docs/assets/` and does not publish or
 upload anything.
 
 ### Regeneration is on demand only (amended 2026-06-22)

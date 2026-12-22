@@ -26,7 +26,7 @@ workaround; it is error-prone and token-heavy.
 ## Decision
 
 Add a `skill-details` operation to the `maintainer` skill, backed by a script
-at `skills/maintainer/scripts/skill-details.py`. The script reads every
+at `skills/wp-maintainer/scripts/skill-details.py`. The script reads every
 `skills/*/SKILL.md`, parses its YAML frontmatter, and prints:
 
 1. A per-skill row showing actual values for all invocation-relevant fields

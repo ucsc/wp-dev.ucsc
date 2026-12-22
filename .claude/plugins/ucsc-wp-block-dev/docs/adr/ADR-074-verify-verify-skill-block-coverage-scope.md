@@ -42,7 +42,7 @@ patterns, and confirmed Docker environment wiring — they will be added to the
 new ADR written to document the expanded scope.
 
 Onboarding criteria for a block to enter verify scope:
-1. Target reference exists in `skills/develop/references/targets/`.
+1. Target reference exists in `skills/wp-develop/references/targets/`.
 2. Verify acceptance criteria documented (step-by-step live test checklist).
 3. Block confirmed to render correctly in the `wp-dev.ucsc` Docker environment.
 4. At least one verify session completed successfully for that block.

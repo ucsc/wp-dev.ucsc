@@ -19,7 +19,7 @@ SLIDES_PATH = (
     / "plugins"
     / "ucsc-wp-block-dev"
     / "skills"
-    / "maintainer"
+    / "wp-maintainer"
     / "assets"
     / "ucsc-wp-block-dev-presentation.md"
 )

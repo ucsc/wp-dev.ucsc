@@ -10,7 +10,7 @@ Quick setup per environment
    - Copy `.env.example.txt` to `.env` and edit host mappings if needed.
    - Start base stack: `docker compose up -d`
    - Bootstrap once: run the jobs in `docker-compose-install.yml` (theme/plugin/npm installs)
-   - Use the driver: `bash .claude/plugins/ucsc-wp-block-dev/skills/run/driver.sh wp-dev-ucsc all`
+   - Use the driver: `bash .claude/plugins/ucsc-wp-block-dev/skills/wp-run/driver.sh wp-dev-ucsc all`
 
 2) wp-env (when using @wordpress/env)
    - Ensure `wp-env` is configured in package.json or wp-env.json.
@@ -23,12 +23,12 @@ Quick setup per environment
 
 4) BYO / remote / managed (WP Engine, etc.)
    - Bring your WordPress site up according to your environment's docs.
-   - Use the generic BYO driver: `bash .claude/plugins/ucsc-wp-block-dev/skills/run/driver.sh byo drive <URL>`
+   - Use the generic BYO driver: `bash .claude/plugins/ucsc-wp-block-dev/skills/wp-run/driver.sh byo drive <URL>`
 
 Notes
 
 - To add native support for a new environment, implement a driver in
-  `skills/run/drivers/` and add a probe to
-  `skills/run/lib/detect-environment.sh` with unit tests.
+  `skills/wp-run/drivers/` and add a probe to
+  `skills/wp-run/lib/detect-environment.sh` with unit tests.
 - The validate scripts detect the environment and will either run tests in
   Docker (when available) or present BYO commands.

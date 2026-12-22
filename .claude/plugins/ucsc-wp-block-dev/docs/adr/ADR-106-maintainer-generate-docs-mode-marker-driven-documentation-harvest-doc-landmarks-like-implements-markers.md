@@ -39,7 +39,7 @@ live next to each skill, not in the generator.
    true, mirroring the `implements:` convention (ADR-086). It is an HTML comment so
    it adds zero render/token cost to the skill (ADR-003).
 
-2. **A dumb harvester.** `skills/maintainer/scripts/build-slides.py` collects those
+2. **A dumb harvester.** `skills/wp-maintainer/scripts/build-slides.py` collects those
    landmarks and rewrites two AUTO-marked regions in the canonical deck in place:
    `AUTO:skills` (one slide per public skill) and `AUTO:roadmap` (Proposed ADRs).
    It draws structure (the ordered skill set, argument hints, sub-modes) from the

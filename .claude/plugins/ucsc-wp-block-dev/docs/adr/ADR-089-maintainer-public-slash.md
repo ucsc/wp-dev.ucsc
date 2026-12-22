@@ -25,7 +25,7 @@ Expose the WordPress maintainer skill as `/ucsc-wp-block-dev:maintainer` for
 explicit user invocation only.
 
 - Set `user-invocable: true` and `disable-model-invocation: true` on
-  `skills/maintainer/SKILL.md`.
+  `skills/wp-maintainer/SKILL.md`.
 - List `maintainer` in README, AGENTS.md, and the maintainer deck as a
   user-invocable, non-model-invocable maintenance skill.
 - Omit `maintainer` from the general `:hub` public workflow table; the general

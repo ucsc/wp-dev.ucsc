@@ -30,7 +30,7 @@ operations.
 
 When running any of the following token-heavy operations, append a one-line
 entry to the current user's cache with
-`skills/maintainer/scripts/token-usage.py`:
+`skills/wp-maintainer/scripts/token-usage.py`:
 
 | Operation | Approximate token cost | When to log |
 |---|---|---|
@@ -63,9 +63,9 @@ the repository.
 Record and inspect usage with:
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/maintainer/scripts/token-usage.py" \
+python3 "${CLAUDE_PLUGIN_ROOT}/skills/wp-maintainer/scripts/token-usage.py" \
   append validate "post-refactor structure check"
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/maintainer/scripts/token-usage.py" report
+python3 "${CLAUDE_PLUGIN_ROOT}/skills/wp-maintainer/scripts/token-usage.py" report
 ```
 
 **During retrospective** (ADR-059): run the report for the current user and

@@ -30,7 +30,7 @@ Adopt a standard intake contract across skills that operate on block code or run
 
 - When a skill is invoked programmatically (e.g., from a script, CI, or driver), the target must be supplied by argument or environment value; failing that, the skill will fail fast with a clear message requesting the target.
 
-- Maintain a canonical per-repo targets index at `skills/develop/references/targets.md` and keep target-specific references under `skills/develop/references/target-<slug>.md`.
+- Maintain a canonical per-repo targets index at `skills/wp-develop/references/targets.md` and keep target-specific references under `skills/wp-develop/references/target-<slug>.md`.
 
 ## Consequences
 

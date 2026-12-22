@@ -35,7 +35,7 @@ the top level adds surface without routing clarity.
 
 ## Decision
 
-Move `survey` from `skills/survey/` to `skills/develop/survey/` as a `develop`
+Move `survey` from `skills/survey/` to `skills/wp-develop/survey/` as a `develop`
 sub-skill (ADR-081).
 
 - `develop/SKILL.md` references `survey/SKILL.md` from its `## Sub-workflows`

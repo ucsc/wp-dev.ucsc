@@ -26,7 +26,7 @@ ignorable noise (dotfiles, `__pycache__`, `*.pyc`) — MUST:
 
 The invariant is enforced two ways:
 
-- `skills/maintainer/scripts/check-skill-references.sh` — a standalone scanner, exposed as the maintainer `check-references` operation and included in `all`.
+- `skills/wp-maintainer/scripts/check-skill-references.sh` — a standalone scanner, exposed as the maintainer `check-references` operation and included in `all`.
 - The pytest suite runs the same scanner, so a gap fails `maintainer test` and CI.
 
 When a support file is intentionally unused, the correct action is to remove it, not to suppress the check.

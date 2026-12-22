@@ -21,7 +21,7 @@ changed.
 
 Move block-specific guidance under:
 
-`skills/develop/references/targets/`
+`skills/wp-develop/references/targets/`
 
 The `develop` skill requires the user to choose a target before tools are used.
 It resolves known slugs and aliases through `targets/index.md` and loads only
