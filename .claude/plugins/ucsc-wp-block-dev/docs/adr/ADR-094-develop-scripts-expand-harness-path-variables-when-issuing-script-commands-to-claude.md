@@ -16,7 +16,7 @@ Skill instructions hand shell commands to Claude, which runs them through the
 Bash tool. Two failure modes recur:
 
 1. **Unstable paths.** Commands written with relative paths
-   (`bash skills/develop/scripts/foo.sh`) only work when the working directory
+   (`bash skills/wp-develop/scripts/foo.sh`) only work when the working directory
    happens to be the plugin root, and commands that assign a script path to a
    temporary shell variable (`SCRIPT=…/foo.sh; bash "$SCRIPT"`) break because
    **shell state does not persist between Bash tool calls** — the variable is
@@ -38,8 +38,8 @@ prefer a single self-locating wrapper script over a list of ad-hoc commands.**
    project paths in skill instructions:
 
    ```bash
-   bash "${CLAUDE_PLUGIN_ROOT}/skills/develop/scripts/session-target.sh" get
-   bash "${CLAUDE_PLUGIN_ROOT}/skills/develop/scripts/block-target-check.sh" <path>
+   bash "${CLAUDE_PLUGIN_ROOT}/skills/wp-develop/scripts/session-target.sh" get
+   bash "${CLAUDE_PLUGIN_ROOT}/skills/wp-develop/scripts/block-target-check.sh" <path>
    ```
 
    Do **not** assign script paths to temporary shell variables, and do not rely
@@ -57,12 +57,12 @@ prefer a single self-locating wrapper script over a list of ad-hoc commands.**
 3. **Bundle related checks into one wrapper script.** When a skill would
    otherwise instruct Claude to run several related commands in sequence, put
    that logic in a single script and instruct Claude to run only that one
-   canonical command. `skills/develop/scripts/check-session-target.sh` is the
+   canonical command. `skills/wp-develop/scripts/check-session-target.sh` is the
    reference example: it lists the target scripts and prints the persisted
    session target in one call, so the skill issues just:
 
    ```bash
-   bash "${CLAUDE_PLUGIN_ROOT}/skills/develop/scripts/check-session-target.sh"
+   bash "${CLAUDE_PLUGIN_ROOT}/skills/wp-develop/scripts/check-session-target.sh"
    ```
 
 This complements ADR-092 (zsh-safe command issuance): together they say *how* to

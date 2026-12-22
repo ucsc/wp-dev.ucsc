@@ -43,7 +43,7 @@ compact monospaced text tree: top-level skills reproduce their `argument-hint`
 values in a compact basic form, and modes appear as indented children. The
 slash menu remains the source for full argument syntax.
 
-The tree is data-driven from `skills/hub/references/skill-tree.json`.
+The tree is data-driven from `skills/wp-hub/references/skill-tree.json`.
 `sync-inventory.sh` discovers live top-level `SKILL.md` directories, rejects
 missing or stale tree entries, checks mode lists against each mode-bearing
 skill's frontmatter, and renders the README, public hub, maintainer-context hub,
@@ -77,7 +77,7 @@ convention uniform and explicit:
   └─ fix      [block] [problem]  — diagnose and repair a block defect
   ```
 
-- The tree is rendered from the **same** `skills/hub/references/skill-tree.json`
+- The tree is rendered from the **same** `skills/wp-hub/references/skill-tree.json`
   data as the hub and README — no skill hand-maintains its own mode list in a
   divergent format. A skill's bare menu is exactly the hub subtree rooted at that
   skill. `run` and `verify` have no modes, so they have no such subtree.

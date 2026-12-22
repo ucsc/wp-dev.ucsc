@@ -24,11 +24,11 @@ shared implementation context such as issue normalization and block targets.
 
 Move WordPress block domain guidance to:
 
-`skills/develop/references/domain/blocks.md`
+`skills/wp-develop/references/domain/blocks.md`
 
 Move its support files under:
 
-`skills/develop/references/domain/references/`
+`skills/wp-develop/references/domain/references/`
 
 The `develop` skill owns and indexes those files. `map`, `feature`, `fix`, and
 other workflow skills may point users or agents to that reference when work

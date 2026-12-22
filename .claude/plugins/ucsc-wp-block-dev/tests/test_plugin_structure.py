@@ -14,24 +14,31 @@ PROJECT_ROOT = PLUGIN_ROOT.parents[2]
 SKILLS_DIR = PLUGIN_ROOT / "skills"
 CONTRIB_DIR = PLUGIN_ROOT / "contrib"
 ADR_DIR = PLUGIN_ROOT / "docs" / "adr"
-SLIDE_DECK = SKILLS_DIR / "maintainer" / "assets" / "ucsc-wp-block-dev-presentation.md"
+SLIDE_DECK = SKILLS_DIR / "wp-maintainer" / "assets" / "ucsc-wp-block-dev-presentation.md"
 PUBLISHER = PROJECT_ROOT / ".claude" / "scripts" / "publish_to_gdoc.py"
 PLUGIN_NAME = "ucsc-wp-block-dev"
 FORBIDDEN_PLUGIN_NAME = "ucsc-" + "wordpress-block-dev"
 EXPECTED_LIVE_SKILLS = {
-    "develop",
-    "feedback",
-    "hub",
-    "maintainer",
-    "review",
-    "run",
-    "validate",
-    "verify",
+    "wp-audit",
+    "wp-develop",
+    "wp-feedback",
+    "wp-hub",
+    "wp-log-analysis",
+    "wp-maintainer",
+    "wp-release",
+    "wp-review",
+    "wp-run",
+    "wp-security",
+    "wp-spec",
+    "wp-standup",
+    "wp-user-docs",
+    "wp-validate",
+    "wp-verify",
    }
 EXPECTED_DEVELOP_MODES = {"feature", "fix"}
 EXPECTED_MAINTAINER_SUB_SKILLS = {"retrospective"}
 EXPECTED_PUBLIC_WORKFLOW_SKILLS = EXPECTED_LIVE_SKILLS
-SKILL_TREE_PATH = SKILLS_DIR / "hub" / "references" / "skill-tree.json"
+SKILL_TREE_PATH = SKILLS_DIR / "wp-hub" / "references" / "skill-tree.json"
 SKILL_TREE = json.loads(SKILL_TREE_PATH.read_text())
 
 
@@ -148,14 +155,14 @@ class TestSkillFrontmatter:
     def test_develop_modes_present(self):
         """feature and fix are modes nested under develop/."""
         for skill_name in sorted(EXPECTED_DEVELOP_MODES):
-            skill_path = SKILLS_DIR / "develop" / skill_name / "SKILL.md"
-            assert skill_path.exists(), f"develop mode '{skill_name}' missing"
+            skill_path = SKILLS_DIR / "wp-develop" / skill_name / "SKILL.md"
+            assert skill_path.exists(), f"wp-develop mode '{skill_name}' missing"
 
     def test_maintainer_sub_skills_present(self):
         """retrospective is a sub-skill nested under maintainer/ (ADR-081, ADR-083)."""
         for skill_name in sorted(EXPECTED_MAINTAINER_SUB_SKILLS):
-            skill_path = SKILLS_DIR / "maintainer" / skill_name / "SKILL.md"
-            assert skill_path.exists(), f"maintainer sub-skill '{skill_name}' missing"
+            skill_path = SKILLS_DIR / "wp-maintainer" / skill_name / "SKILL.md"
+            assert skill_path.exists(), f"wp-maintainer sub-skill '{skill_name}' missing"
 
     def test_live_skill_inventory_is_exact(self):
         """Reference-only workflows must not drift back into exported skills."""
@@ -175,7 +182,7 @@ class TestSkillFrontmatter:
 
         assert not re.search(r"^[├└]─ retrospective\s", readme, re.MULTILINE)
         assert not re.search(r"^[├└]─ survey\s", readme, re.MULTILINE)
-        assert re.search(r"^[├└]─ maintainer\s", readme, re.MULTILINE)
+        assert re.search(r"^[├└]─ wp-maintainer\s", readme, re.MULTILINE)
         assert "user-invocable only" in readme.lower()
         assert "model auto-invocation is disabled" in readme.lower()
         # retrospective is a hidden maintainer sub-skill (ADR-083).
@@ -184,7 +191,7 @@ class TestSkillFrontmatter:
 
     def test_hub_lists_public_product_workflows(self):
         """:hub keeps maintainer out of the public workflow table unless maintainer is active."""
-        hub = (SKILLS_DIR / "hub" / "SKILL.md").read_text()
+        hub = (SKILLS_DIR / "wp-hub" / "SKILL.md").read_text()
         public = re.search(
             r"## Public workflows\s*\n(.*?)(?=\n## Maintainer Workflows)",
             hub,
@@ -198,14 +205,14 @@ class TestSkillFrontmatter:
                 rf"^[├└]─ {re.escape(skill_name)}\s",
                 public,
                 re.MULTILINE,
-            ), f"hub is missing skill '{skill_name}'"
+            ), f"wp-hub is missing skill '{skill_name}'"
         for node in public_nodes:
             for mode in flatten_tree(node.get("modes", [])):
                 assert re.search(
                     rf"^[│ ]+[├└]─ {re.escape(mode['name'])}\s",
                     public,
                     re.MULTILINE,
-                ), f"hub is missing mode '{node['name']} {mode['name']}'"
+                ), f"wp-hub is missing mode '{node['name']} {mode['name']}'"
         assert not re.search(r"^[│ ]+[├└]─ test\s", public, re.MULTILINE)
         assert "develop/survey" not in public
         assert not re.search(r"^[├└]─ maintainer\s", public, re.MULTILINE)
@@ -215,11 +222,11 @@ class TestSkillFrontmatter:
 
     def test_hub_has_maintainer_context_section(self):
         """:hub shows maintainer details only from an active maintainer workflow (ADR-089)."""
-        hub = (SKILLS_DIR / "hub" / "SKILL.md").read_text().lower()
-        assert "when `:hub` is shown while the `maintainer` skill is already active" in hub
+        hub = (SKILLS_DIR / "wp-hub" / "SKILL.md").read_text().lower()
+        assert "when `:wp-hub` is shown while the `wp-maintainer` skill is already active" in hub
         assert "## maintainer workflows" in hub
-        assert "print this section only when `:hub` is shown from an active `maintainer`" in hub
-        maintainer = tree_skill("maintainer")
+        assert "print this section only when `:wp-hub` is shown from an active `wp-maintainer`" in hub
+        maintainer = tree_skill("wp-maintainer")
         assert "public" not in maintainer["contexts"]
         assert "maintainer" in maintainer["contexts"]
         for mode in flatten_tree(maintainer["modes"]):
@@ -232,7 +239,7 @@ class TestSkillFrontmatter:
 
     def test_hub_argument_hints_match_frontmatter(self):
         """Hub tree includes compact basic argument hints for top-level skills."""
-        hub = (SKILLS_DIR / "hub" / "SKILL.md").read_text()
+        hub = (SKILLS_DIR / "wp-hub" / "SKILL.md").read_text()
         public = re.search(
             r"## Public workflows\s*\n(.*?)(?=\n## Block target)",
             hub,
@@ -255,11 +262,11 @@ class TestSkillFrontmatter:
                 rf"^[├└]─ {name}\s+{re.escape(hint)}\s+—",
                 public,
                 re.MULTILINE,
-            ), f"hub tree missing compact hint for {name}"
+            ), f"wp-hub tree missing compact hint for {name}"
 
-        maintainer_node = tree_skill("maintainer")
+        maintainer_node = tree_skill("wp-maintainer")
         assert re.search(
-            rf"^maintainer\s+{re.escape(maintainer_node['argument_hint'])}\s+—",
+            rf"^wp-maintainer\s+{re.escape(maintainer_node['argument_hint'])}\s+—",
             maintainer,
             re.MULTILINE,
         )
@@ -274,7 +281,7 @@ class TestSkillFrontmatter:
             assert "\n" not in node["short_description"]
             assert len(node["short_description"]) <= 88
 
-        maintainer = tree_skill("maintainer")
+        maintainer = tree_skill("wp-maintainer")
         assert "public" not in maintainer["contexts"]
         assert {"readme", "maintainer"} <= set(maintainer["contexts"])
 
@@ -287,7 +294,7 @@ class TestSkillFrontmatter:
             node["name"] for node in SKILL_TREE["skills"] if node.get("modes")
         ]
         # develop, validate, and maintainer all carry modes.
-        assert {"develop", "validate", "maintainer"} <= set(mode_bearing)
+        assert {"wp-develop", "wp-validate", "wp-maintainer"} <= set(mode_bearing)
 
         for name in mode_bearing:
             node = tree_skill(name)
@@ -313,7 +320,7 @@ class TestSkillFrontmatter:
         import subprocess
 
         script = (
-            SKILLS_DIR / "maintainer" / "scripts" / "sync-inventory.sh"
+            SKILLS_DIR / "wp-maintainer" / "scripts" / "sync-inventory.sh"
         )
         result = subprocess.run(
             ["bash", str(script), "--check"],
@@ -332,7 +339,7 @@ class TestSkillFrontmatter:
     def test_blocks_guidance_is_hidden_reference(self):
         """Domain guidance should stay available without becoming a top-level skill (flat per AgentSkills spec)."""
         assert not (SKILLS_DIR / "blocks" / "SKILL.md").exists()
-        reference = SKILLS_DIR / "develop" / "references" / "domain-blocks.md"
+        reference = SKILLS_DIR / "wp-develop" / "references" / "domain-blocks.md"
         assert reference.exists()
         assert not reference.read_text().startswith("---"), (
             "blocks reference should not expose skill frontmatter"
@@ -340,8 +347,8 @@ class TestSkillFrontmatter:
 
     def test_generate_docs_guidance_is_maintainer_reference(self):
         """Documentation generation stays available without becoming a top-level skill (flat per AgentSkills spec)."""
-        refs = SKILLS_DIR / "maintainer" / "references"
-        scripts = SKILLS_DIR / "maintainer" / "scripts"
+        refs = SKILLS_DIR / "wp-maintainer" / "references"
+        scripts = SKILLS_DIR / "wp-maintainer" / "scripts"
         assert not (SKILLS_DIR / "documentation" / "SKILL.md").exists()
         assert (refs / "generate-docs.md").exists()
         assert (scripts / "regenerate-docs.sh").exists()
@@ -365,7 +372,7 @@ class TestSkillFrontmatter:
 
     def test_develop_modes_are_referenced_from_develop(self):
         """Develop modes nested under develop/ must be referenced from develop/SKILL.md."""
-        develop_text = (SKILLS_DIR / "develop" / "SKILL.md").read_text()
+        develop_text = (SKILLS_DIR / "wp-develop" / "SKILL.md").read_text()
         for skill_name in sorted(EXPECTED_DEVELOP_MODES):
             assert f"{skill_name}/SKILL.md" in develop_text, (
                 f"develop/SKILL.md does not reference mode '{skill_name}/SKILL.md'"
@@ -374,7 +381,7 @@ class TestSkillFrontmatter:
 
     def test_maintainer_sub_skills_are_referenced_from_maintainer(self):
         """ADR-081/ADR-083: sub-skills nested under maintainer/ must be referenced from maintainer/SKILL.md."""
-        maintainer_text = (SKILLS_DIR / "maintainer" / "SKILL.md").read_text()
+        maintainer_text = (SKILLS_DIR / "wp-maintainer" / "SKILL.md").read_text()
         for skill_name in sorted(EXPECTED_MAINTAINER_SUB_SKILLS):
             assert f"{skill_name}/SKILL.md" in maintainer_text, (
                 f"maintainer/SKILL.md does not reference sub-skill '{skill_name}/SKILL.md'"
@@ -387,7 +394,7 @@ class TestSkillFrontmatter:
         assert not (SKILLS_DIR / "contrib").exists()
 
     def test_maintainer_routes_contributed_skills(self):
-        text = (SKILLS_DIR / "maintainer" / "SKILL.md").read_text().lower()
+        text = (SKILLS_DIR / "wp-maintainer" / "SKILL.md").read_text().lower()
         for requirement in [
             "review-contrib",
             "promote-contrib",
@@ -440,10 +447,10 @@ class TestSkillFrontmatter:
     def test_sensitive_skills_have_tool_controls(self):
         """Sensitive skills should declare either allowed-tools (whitelist) or disallowed-tools."""
         sensitive = [
-            "maintainer",
-            "run",
-            "validate",
-            "verify",
+            "wp-maintainer",
+            "wp-run",
+            "wp-validate",
+            "wp-verify",
         ]
         violations = []
         for name in sensitive:
@@ -454,14 +461,14 @@ class TestSkillFrontmatter:
 
     def test_workflow_skills_support_universal_input_resolution(self):
         handler_paths = [
-            SKILLS_DIR / "develop" / "SKILL.md",
-            SKILLS_DIR / "develop" / "feature" / "SKILL.md",
-            SKILLS_DIR / "develop" / "fix" / "SKILL.md",
-            SKILLS_DIR / "maintainer" / "SKILL.md",
-            SKILLS_DIR / "review" / "SKILL.md",
-            SKILLS_DIR / "run" / "SKILL.md",
-            SKILLS_DIR / "validate" / "SKILL.md",
-            SKILLS_DIR / "verify" / "SKILL.md",
+            SKILLS_DIR / "wp-develop" / "SKILL.md",
+            SKILLS_DIR / "wp-develop" / "feature" / "SKILL.md",
+            SKILLS_DIR / "wp-develop" / "fix" / "SKILL.md",
+            SKILLS_DIR / "wp-maintainer" / "SKILL.md",
+            SKILLS_DIR / "wp-review" / "SKILL.md",
+            SKILLS_DIR / "wp-run" / "SKILL.md",
+            SKILLS_DIR / "wp-validate" / "SKILL.md",
+            SKILLS_DIR / "wp-verify" / "SKILL.md",
         ]
 
         for path in handler_paths:
@@ -473,21 +480,21 @@ class TestSkillFrontmatter:
             assert "ask one concise question only" in text
 
     def test_issue_context_is_a_shared_develop_reference(self):
-        reference = SKILLS_DIR / "develop" / "references" / "issue-context.md"
+        reference = SKILLS_DIR / "wp-develop" / "references" / "issue-context.md"
         assert reference.exists()
         assert not (SKILLS_DIR / "issue-context" / "SKILL.md").exists()
 
         skill_paths = {
-            "develop": SKILLS_DIR / "develop" / "SKILL.md",
-            "feature": SKILLS_DIR / "develop" / "feature" / "SKILL.md",
-            "fix": SKILLS_DIR / "develop" / "fix" / "SKILL.md",
+            "wp-develop": SKILLS_DIR / "wp-develop" / "SKILL.md",
+            "feature": SKILLS_DIR / "wp-develop" / "feature" / "SKILL.md",
+            "fix": SKILLS_DIR / "wp-develop" / "fix" / "SKILL.md",
         }
         for skill_name, path in skill_paths.items():
             text = path.read_text()
             assert "issue-context.md" in text
 
     def test_block_targets_are_develop_references(self):
-        refs = SKILLS_DIR / "develop" / "references"
+        refs = SKILLS_DIR / "wp-develop" / "references"
         expected = {
             "target-calendar-feed.md",
             "target-campus-directory.md",
@@ -506,7 +513,7 @@ class TestSkillFrontmatter:
         ]:
             assert not (SKILLS_DIR / target / "SKILL.md").exists()
 
-        develop = (SKILLS_DIR / "develop" / "SKILL.md").read_text().lower()
+        develop = (SKILLS_DIR / "wp-develop" / "SKILL.md").read_text().lower()
         assert "require the user to choose a target" in develop
         assert "references/targets.md" in develop
         assert "do not load all target references" in develop
@@ -525,7 +532,7 @@ class TestSkillFrontmatter:
 
     def test_target_references_are_bidirectional(self):
         """Every slug linked in targets.md has a target-*.md file, and vice versa."""
-        refs = SKILLS_DIR / "develop" / "references"
+        refs = SKILLS_DIR / "wp-develop" / "references"
         targets_text = (refs / "targets.md").read_text()
 
         # slugs linked from the index (target-foo.md links)
@@ -544,7 +551,7 @@ class TestSkillFrontmatter:
 
     def test_retrospective_has_adr077_closing_checklist(self):
         """ADR-077 requires the retrospective to prompt for script/skill/test improvements."""
-        text = (SKILLS_DIR / "maintainer" / "retrospective" / "SKILL.md").read_text().lower()
+        text = (SKILLS_DIR / "wp-maintainer" / "retrospective" / "SKILL.md").read_text().lower()
         assert "script candidate" in text, "retrospective missing 'script candidate' question (ADR-077)"
         assert "skill improvement candidate" in text, (
             "retrospective missing 'skill improvement candidate' question (ADR-077)"
@@ -555,8 +562,8 @@ class TestSkillFrontmatter:
 
     def test_maintainer_reference_regenerates_markdown_artifacts(self):
         """Maintainer owns Markdown outputs for Google Docs and Confluence (flat per AgentSkills spec)."""
-        refs = SKILLS_DIR / "maintainer" / "references"
-        scripts = SKILLS_DIR / "maintainer" / "scripts"
+        refs = SKILLS_DIR / "wp-maintainer" / "references"
+        scripts = SKILLS_DIR / "wp-maintainer" / "scripts"
         text = (refs / "generate-docs.md").read_text().lower()
 
         for requirement in [
@@ -577,7 +584,7 @@ class TestSkillFrontmatter:
     def test_generate_docs_draws_from_adrs(self):
         """ADR-048 requires generated docs to be reconciled with ADR context."""
         text = (
-            SKILLS_DIR / "maintainer" / "references" / "generate-docs.md"
+            SKILLS_DIR / "wp-maintainer" / "references" / "generate-docs.md"
         ).read_text().lower()
         assert "docs/adr/index.md" in text
         assert "referenced adrs" in text
@@ -589,13 +596,13 @@ class TestSkillFrontmatter:
         """ADR-107: the regenerate script stamps a source hash and offers a
         report-only --check mode; the reference documents the staleness signal."""
         script = (
-            SKILLS_DIR / "maintainer" / "scripts" / "regenerate-docs.sh"
+            SKILLS_DIR / "wp-maintainer" / "scripts" / "regenerate-docs.sh"
         ).read_text()
         assert "--check" in script
         assert "source-hash" in script
         assert "git hash-object" in script
         ref = (
-            SKILLS_DIR / "maintainer" / "references" / "generate-docs.md"
+            SKILLS_DIR / "wp-maintainer" / "references" / "generate-docs.md"
         ).read_text().lower()
         assert "--check" in ref
         assert "source hash" in ref or "source-hash" in ref
@@ -603,17 +610,17 @@ class TestSkillFrontmatter:
 
     def test_docs_publish_defaults_to_both_outputs(self):
         """Bare docs publish has an explicit, stable two-output dispatch."""
-        launcher = (SKILLS_DIR / "maintainer" / "launcher.md").read_text().lower()
+        launcher = (SKILLS_DIR / "wp-maintainer" / "launcher.md").read_text().lower()
         publish_ref = (
-            SKILLS_DIR / "maintainer" / "references" / "publish.md"
+            SKILLS_DIR / "wp-maintainer" / "references" / "publish.md"
         ).read_text().lower()
         tree = json.loads(
-            (SKILLS_DIR / "hub" / "references" / "skill-tree.json").read_text()
+            (SKILLS_DIR / "wp-hub" / "references" / "skill-tree.json").read_text()
         )
         docs_mode = next(
             mode
             for mode in next(
-                skill for skill in tree["skills"] if skill["name"] == "maintainer"
+                skill for skill in tree["skills"] if skill["name"] == "wp-maintainer"
             )["modes"]
             if mode["name"] == "docs"
         )
@@ -629,7 +636,7 @@ class TestSkillFrontmatter:
 
     def test_hardened_docs_publisher_contract(self):
         script_path = (
-            SKILLS_DIR / "maintainer" / "scripts" / "publish-docs.sh"
+            SKILLS_DIR / "wp-maintainer" / "scripts" / "publish-docs.sh"
         )
         assert script_path.exists()
         script = script_path.read_text()
@@ -653,7 +660,7 @@ class TestSkillFrontmatter:
         """The published guide exposes its date, plugin version, and Git commit
         at the top instead of hiding all provenance in stripped frontmatter."""
         script = (
-            SKILLS_DIR / "maintainer" / "scripts" / "regenerate-docs.sh"
+            SKILLS_DIR / "wp-maintainer" / "scripts" / "regenerate-docs.sh"
         ).read_text()
         for marker in [
             "manifest_source",
@@ -666,7 +673,7 @@ class TestSkillFrontmatter:
             assert marker in script
 
         guide = (
-            SKILLS_DIR / "maintainer" / "references" / "generate-docs-main.md"
+            SKILLS_DIR / "wp-maintainer" / "references" / "generate-docs-main.md"
         ).read_text()
         assert re.search(r"^generated: \d{4}-\d{2}-\d{2}$", guide, re.MULTILINE)
         assert re.search(r"^version: \d+\.\d+\.\d+", guide, re.MULTILINE)
@@ -683,10 +690,10 @@ class TestSkillFrontmatter:
         """ADR-107: the guide closes with the brief `:hub` skill list so a reader
         knows what to do after installing. Harvested from skill-tree.json."""
         guide = (
-            SKILLS_DIR / "maintainer" / "references" / "generate-docs-main.md"
+            SKILLS_DIR / "wp-maintainer" / "references" / "generate-docs-main.md"
         ).read_text()
         assert "## After installing — what you can do" in guide
-        assert "`hub`" in guide
+        assert "`wp-hub`" in guide
         for skill_name in sorted(
             p.name for p in SKILLS_DIR.iterdir() if p.is_dir()
         ):
@@ -698,7 +705,7 @@ class TestSkillFrontmatter:
         """Documentation regeneration is the `docs` operation on maintainer, not its
         own skill (flat per AgentSkills spec). `generate-docs` is a legacy alias
         (ADR-107)."""
-        text = (SKILLS_DIR / "maintainer" / "SKILL.md").read_text().lower()
+        text = (SKILLS_DIR / "wp-maintainer" / "SKILL.md").read_text().lower()
         assert "## docs" in text
         assert "references/generate-docs.md" in text
         assert "scripts/regenerate-docs.sh" in text
@@ -715,8 +722,8 @@ class TestSkillFrontmatter:
         `## <mode>` section in maintainer/SKILL.md. Guards the recurring add/rename/
         fold-a-mode task (ADR-107 retro): a mode added to the tree but left
         undocumented in SKILL.md fails here, not in review."""
-        maintainer_node = tree_skill("maintainer")
-        skill_text = (SKILLS_DIR / "maintainer" / "SKILL.md").read_text()
+        maintainer_node = tree_skill("wp-maintainer")
+        skill_text = (SKILLS_DIR / "wp-maintainer" / "SKILL.md").read_text()
         for mode in maintainer_node["modes"]:
             assert re.search(rf"^## {re.escape(mode['name'])}\b", skill_text, re.M), (
                 f"maintainer/SKILL.md has no '## {mode['name']}' section for the "
@@ -725,7 +732,7 @@ class TestSkillFrontmatter:
 
     def test_maintainer_documents_adr_mode(self):
         """ADR work is a maintainer mode; new-adr remains a legacy alias."""
-        text = (SKILLS_DIR / "maintainer" / "SKILL.md").read_text().lower()
+        text = (SKILLS_DIR / "wp-maintainer" / "SKILL.md").read_text().lower()
         assert "## adr" in text
         assert "`adr`" in text
         assert "`new-adr` remains a legacy alias" in text
@@ -734,15 +741,15 @@ class TestSkillFrontmatter:
 
     def test_maintainer_self_test_includes_best_practice_checks(self):
         """ADR-079 folds deterministic upstream guidance into self-test."""
-        maintainer = (SKILLS_DIR / "maintainer" / "SKILL.md").read_text()
+        maintainer = (SKILLS_DIR / "wp-maintainer" / "SKILL.md").read_text()
         external = (
-            SKILLS_DIR / "maintainer" / "references" / "external-references.md"
+            SKILLS_DIR / "wp-maintainer" / "references" / "external-references.md"
         ).read_text()
         profile = (
-            SKILLS_DIR / "maintainer" / "references" / "self-test.md"
+            SKILLS_DIR / "wp-maintainer" / "references" / "self-test.md"
         ).read_text()
         runner = (
-            SKILLS_DIR / "maintainer" / "scripts" / "run-all-plugin-tests.sh"
+            SKILLS_DIR / "wp-maintainer" / "scripts" / "run-all-plugin-tests.sh"
         ).read_text()
         upstream = "https://github.com/anthropics/claude-code/tree/main/plugins/plugin-dev"
 
@@ -757,12 +764,12 @@ class TestSkillFrontmatter:
 
     def test_maintainer_links_upstream_plugin_pattern_library(self):
         """Maintainers can compare against focused production plugin examples."""
-        maintainer = (SKILLS_DIR / "maintainer" / "SKILL.md").read_text()
+        maintainer = (SKILLS_DIR / "wp-maintainer" / "SKILL.md").read_text()
         external = (
-            SKILLS_DIR / "maintainer" / "references" / "external-references.md"
+            SKILLS_DIR / "wp-maintainer" / "references" / "external-references.md"
         ).read_text()
         patterns = (
-            SKILLS_DIR / "maintainer" / "references" / "upstream-plugin-patterns.md"
+            SKILLS_DIR / "wp-maintainer" / "references" / "upstream-plugin-patterns.md"
         ).read_text()
         collection = "https://github.com/anthropics/claude-code/tree/main/plugins"
 
@@ -782,12 +789,12 @@ class TestSkillFrontmatter:
 
     def test_maintainer_training_is_a_first_class_mode(self):
         """ADR-079 routes focused upstream study through maintainer training."""
-        maintainer = (SKILLS_DIR / "maintainer" / "SKILL.md").read_text()
-        menu = (SKILLS_DIR / "maintainer" / "skill-menu-mode.md").read_text()
+        maintainer = (SKILLS_DIR / "wp-maintainer" / "SKILL.md").read_text()
+        menu = (SKILLS_DIR / "wp-maintainer" / "skill-menu-mode.md").read_text()
         training = (
-            SKILLS_DIR / "maintainer" / "references" / "training.md"
+            SKILLS_DIR / "wp-maintainer" / "references" / "training.md"
         ).read_text()
-        hub = (SKILLS_DIR / "hub" / "SKILL.md").read_text()
+        hub = (SKILLS_DIR / "wp-hub" / "SKILL.md").read_text()
 
         assert "## training" in maintainer
         assert "`training`" in maintainer.split("## Universal Command Intake", 1)[0]
@@ -801,15 +808,15 @@ class TestSkillFrontmatter:
             "one or two analogous upstream plugins",
             "record the local git commit or public review date",
             "do not run upstream scripts",
-            "run `maintainer all`",
+            "run `wp-maintainer all`",
         ]:
             assert requirement in normalized
 
     def test_maintainer_has_durable_core_modes(self):
         """The maintainer menu leads with backlog, ADR, skill, training, and retro."""
-        maintainer = (SKILLS_DIR / "maintainer" / "SKILL.md").read_text()
-        menu = (SKILLS_DIR / "maintainer" / "skill-menu-mode.md").read_text()
-        launcher = (SKILLS_DIR / "maintainer" / "launcher.md").read_text()
+        maintainer = (SKILLS_DIR / "wp-maintainer" / "SKILL.md").read_text()
+        menu = (SKILLS_DIR / "wp-maintainer" / "skill-menu-mode.md").read_text()
+        launcher = (SKILLS_DIR / "wp-maintainer" / "launcher.md").read_text()
 
         for mode in ["backlog", "adr", "skill", "training", "retro"]:
             assert f"`{mode}`" in maintainer
@@ -840,7 +847,7 @@ class TestSkillFrontmatter:
     def test_documentation_generator_writes_to_maintainer_reference(self):
         """The regenerate script uses flat paths per AgentSkills spec (no nested generate-docs/ dir)."""
         script = (
-            SKILLS_DIR / "maintainer" / "scripts" / "regenerate-docs.sh"
+            SKILLS_DIR / "wp-maintainer" / "scripts" / "regenerate-docs.sh"
         ).read_text()
         assert 'plugin_root="$(cd "$maintainer_dir/../.." && pwd)"' in script
         assert 'out_dir="$maintainer_dir/references"' in script
@@ -848,7 +855,7 @@ class TestSkillFrontmatter:
 
     def test_run_records_the_wp_dev_launch_recipe(self):
         """Run must capture nonstandard setup instead of rediscovering it."""
-        text = (SKILLS_DIR / "run" / "SKILL.md").read_text().lower()
+        text = (SKILLS_DIR / "wp-run" / "SKILL.md").read_text().lower()
         for requirement in [
             ".env.example.txt",
             "/etc/hosts",
@@ -865,9 +872,9 @@ class TestSkillFrontmatter:
 
     def test_verify_requires_live_runtime_evidence(self):
         """Verify confirms requested behavior in the running app."""
-        text = (SKILLS_DIR / "verify" / "SKILL.md").read_text().lower()
+        text = (SKILLS_DIR / "wp-verify" / "SKILL.md").read_text().lower()
         assert "recorded launch recipe" in text
-        assert "`run` skill" in text
+        assert "`wp-run` skill" in text
         assert "https://wp-dev.ucsc/wp-admin/" in text
         assert "use the available browser tool" in text
         assert "do not use jest, php tests, lint, type checks" in text
@@ -877,7 +884,7 @@ class TestSkillFrontmatter:
 
     def test_validate_skill_confirms_type_and_mode_before_tools(self):
         """ADR-031 requires explicit test layer and create/run intent (test skill retired -> validate)."""
-        text = (SKILLS_DIR / "validate" / "SKILL.md").read_text().lower()
+        text = (SKILLS_DIR / "wp-validate" / "SKILL.md").read_text().lower()
         assert "**type**" in text
         assert "`php`, `jest`, or `e2e`" in text
         assert "**mode**" in text
@@ -888,8 +895,8 @@ class TestSkillFrontmatter:
         assert "references/run.md" in text
 
     def test_validate_operations_are_progressive_references(self):
-        create_ref = SKILLS_DIR / "validate" / "references" / "create.md"
-        run_ref = SKILLS_DIR / "validate" / "references" / "run.md"
+        create_ref = SKILLS_DIR / "wp-validate" / "references" / "create.md"
+        run_ref = SKILLS_DIR / "wp-validate" / "references" / "run.md"
         assert create_ref.exists()
         assert run_ref.exists()
         assert "check-in text" in create_ref.read_text().lower()
@@ -897,7 +904,7 @@ class TestSkillFrontmatter:
 
     def test_fix_requires_user_provided_concrete_problem_before_investigation(self):
         """ADR-007's clarification gate must remain explicit in the fix skill."""
-        text = (SKILLS_DIR / "develop" / "fix" / "SKILL.md").read_text().lower()
+        text = (SKILLS_DIR / "wp-develop" / "fix" / "SKILL.md").read_text().lower()
         gate_start = text.index("## 1. secure the target and fix description")
         reproduce_start = text.index("## 2. reproduce first")
         gate = text[gate_start:reproduce_start]
@@ -910,9 +917,9 @@ class TestSkillFrontmatter:
     def test_fix_feature_and_develop_prompt_for_jira_up_front(self):
         """ADR-008 prompts for Jira early while keeping it non-blocking."""
         skill_paths = {
-            "develop": SKILLS_DIR / "develop" / "SKILL.md",
-            "feature": SKILLS_DIR / "develop" / "feature" / "SKILL.md",
-            "fix": SKILLS_DIR / "develop" / "fix" / "SKILL.md",
+            "wp-develop": SKILLS_DIR / "wp-develop" / "SKILL.md",
+            "feature": SKILLS_DIR / "wp-develop" / "feature" / "SKILL.md",
+            "fix": SKILLS_DIR / "wp-develop" / "fix" / "SKILL.md",
         }
         for skill_name, path in skill_paths.items():
             text = path.read_text().lower()
@@ -925,12 +932,12 @@ class TestSkillFrontmatter:
             assert "atlassian mcp tools are unavailable" in normalized
             assert "paste the ticket details" in normalized
 
-        fix_text = (SKILLS_DIR / "develop" / "fix" / "SKILL.md").read_text().lower()
+        fix_text = (SKILLS_DIR / "wp-develop" / "fix" / "SKILL.md").read_text().lower()
         assert "same clarification" in fix_text
 
     def test_issue_context_fetches_jira_or_requests_pasted_details(self):
         """Shared issue context owns Atlassian MCP and pasted-ticket fallback."""
-        text = (SKILLS_DIR / "develop" / "references" / "issue-context.md").read_text().lower()
+        text = (SKILLS_DIR / "wp-develop" / "references" / "issue-context.md").read_text().lower()
         normalized = re.sub(r"\s+", " ", text)
         assert "fetch the jira record" in normalized
         assert "merge its summary" in normalized
@@ -940,8 +947,8 @@ class TestSkillFrontmatter:
     def test_fix_and_develop_require_target_and_work_description(self):
         """ADR-009's two-part intake gate must remain explicit."""
         expectations = {
-            SKILLS_DIR / "develop" / "fix" / "SKILL.md": "fix description",
-            SKILLS_DIR / "develop" / "SKILL.md": "feature description",
+            SKILLS_DIR / "wp-develop" / "fix" / "SKILL.md": "fix description",
+            SKILLS_DIR / "wp-develop" / "SKILL.md": "feature description",
         }
         for path, description_label in expectations.items():
             text = path.read_text().lower()
@@ -957,8 +964,8 @@ class TestSkillFrontmatter:
     def test_jira_prompt_may_repeat_at_phase_completion(self):
         """ADR-010 must keep the completion prompt optional and non-blocking."""
         skill_paths = [
-            SKILLS_DIR / "develop" / "fix" / "SKILL.md",
-            SKILLS_DIR / "develop" / "SKILL.md",
+            SKILLS_DIR / "wp-develop" / "fix" / "SKILL.md",
+            SKILLS_DIR / "wp-develop" / "SKILL.md",
         ]
         for path in skill_paths:
             text = path.read_text().lower()
@@ -969,10 +976,10 @@ class TestSkillFrontmatter:
     def test_fix_feature_develop_and_review_offer_commit_syntax_without_git_operations(self):
         """Commit syntax is offered while staging/commit stays manual and push is forbidden (ADR-051, ADR-055)."""
         skill_paths = [
-            SKILLS_DIR / "develop" / "fix" / "SKILL.md",
-            SKILLS_DIR / "develop" / "feature" / "SKILL.md",
-            SKILLS_DIR / "develop" / "SKILL.md",
-            SKILLS_DIR / "review" / "SKILL.md",
+            SKILLS_DIR / "wp-develop" / "fix" / "SKILL.md",
+            SKILLS_DIR / "wp-develop" / "feature" / "SKILL.md",
+            SKILLS_DIR / "wp-develop" / "SKILL.md",
+            SKILLS_DIR / "wp-review" / "SKILL.md",
         ]
         for path in skill_paths:
             text = path.read_text().lower()
@@ -988,10 +995,10 @@ class TestSkillFrontmatter:
     def test_editing_workflows_warn_on_non_feature_branches(self):
         """ADR-047 requires a branch warning before code edits on shared branches."""
         skill_paths = [
-            SKILLS_DIR / "develop" / "fix" / "SKILL.md",
-            SKILLS_DIR / "develop" / "feature" / "SKILL.md",
-            SKILLS_DIR / "develop" / "SKILL.md",
-            SKILLS_DIR / "review" / "SKILL.md",
+            SKILLS_DIR / "wp-develop" / "fix" / "SKILL.md",
+            SKILLS_DIR / "wp-develop" / "feature" / "SKILL.md",
+            SKILLS_DIR / "wp-develop" / "SKILL.md",
+            SKILLS_DIR / "wp-review" / "SKILL.md",
         ]
         for path in skill_paths:
             text = path.read_text().lower()
@@ -1008,11 +1015,11 @@ class TestSkillFrontmatter:
         texts = [
             (
                 SKILLS_DIR
-                / "develop"
+                / "wp-develop"
                 / "references"
                 / "issue-context.md"
             ).read_text().lower(),
-            (SKILLS_DIR / "review" / "SKILL.md").read_text().lower(),
+            (SKILLS_DIR / "wp-review" / "SKILL.md").read_text().lower(),
         ]
         for text in texts:
             assert "atlassian mcp tools are unavailable" in text
@@ -1072,7 +1079,7 @@ class TestMaintainerSlideDeck:
         result = subprocess.run(
             [
                 sys.executable,
-                str(SKILLS_DIR / "maintainer" / "scripts" / "build-slides.py"),
+                str(SKILLS_DIR / "wp-maintainer" / "scripts" / "build-slides.py"),
                 "--check",
             ],
             capture_output=True,
@@ -1099,7 +1106,7 @@ class TestMaintainerSlideDeck:
         for path_part in [
             '"ucsc-wp-block-dev"',
             '"skills"',
-            '"maintainer"',
+            '"wp-maintainer"',
             '"assets"',
             '"ucsc-wp-block-dev-presentation.md"',
         ]:
@@ -1257,7 +1264,7 @@ class TestFileLayout:
             assert identifier not in corpus, f"private identifier is public: {identifier}"
 
     def test_feedback_payload_omits_local_path_and_branch(self):
-        script = (SKILLS_DIR / "feedback" / "scripts" / "submit-feedback.sh").read_text()
+        script = (SKILLS_DIR / "wp-feedback" / "scripts" / "submit-feedback.sh").read_text()
         assert '"cwd"' not in script
         assert '"git_branch"' not in script
         assert "FB_" + "CWD" not in script
@@ -1347,7 +1354,7 @@ class TestFileLayout:
         assert (
             PLUGIN_ROOT
             / "skills"
-            / "maintainer"
+            / "wp-maintainer"
             / "scripts"
             / "token-usage.py"
         ).exists()
@@ -1404,7 +1411,7 @@ class TestAgentsMd:
         for skill_name in sorted(actual_skills):
             assert f"`{skill_name}`" in text, (
                 f"AGENTS.md missing live skill '{skill_name}' — "
-                "run sync-inventory.sh --write to regenerate"
+                "wp-run sync-inventory.sh --write to regenerate"
             )
 
     def test_agents_md_has_no_stale_skills(self):
@@ -1416,15 +1423,15 @@ class TestAgentsMd:
             if path.is_dir() and (path / "SKILL.md").exists()
         }
         allowed_modes = {
-            "develop feature",
-            "develop fix",
-            "validate php",
-            "validate jest",
-            "validate e2e",
+            "wp-develop feature",
+            "wp-develop fix",
+            "wp-validate php",
+            "wp-validate jest",
+            "wp-validate e2e",
         }
         listed = set(re.findall(r"^\| `([^`]+)` \|", text, re.MULTILINE))
         stale = listed - actual_skills - allowed_modes
         assert not stale, (
             f"AGENTS.md routing table references retired skills: {sorted(stale)} — "
-            "run sync-inventory.sh --write to regenerate"
+            "wp-run sync-inventory.sh --write to regenerate"
         )

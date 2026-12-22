@@ -41,7 +41,7 @@ inspection scripts.
 **Resolve the source base through a script; do not hardcode paths or hand-roll
 exploration in skill commands.**
 
-1. **Source base resolver** — `skills/develop/scripts/source-base.sh` is the one
+1. **Source base resolver** — `skills/wp-develop/scripts/source-base.sh` is the one
    authority for the canonical roots:
    - `repo-root` — the wp-dev.ucsc repository root
    - `plugin-root` — this Claude plugin (`.claude/plugins/ucsc-wp-block-dev`)
@@ -55,7 +55,7 @@ exploration in skill commands.**
    works without any hardcoded path and regardless of cwd.
 
 2. **Reusable inspection scripts** — common exploration is a script, not an
-   inline `find`. `skills/develop/scripts/inspect-block-layout.sh
+   inline `find`. `skills/wp-develop/scripts/inspect-block-layout.sh
    <plugin-slug-or-path>` is the reference: it resolves the plugin through
    `source-base.sh`, quotes every expansion, prunes `node_modules`, and prints the
    top-level listing, every `block.json`, and single-file `registerBlockType()`
@@ -67,7 +67,7 @@ exploration in skill commands.**
    embedding PHP on the command line trips zsh array/arith expansion prompts.
    Store the PHP as a bundled file under `helpers/` and run it through a thin
    wrapper that pipes it into `wp eval-file -` over STDIN.
-   `skills/run/list-blocks.sh` + `skills/run/helpers/list-blocks.php` are the
+   `skills/wp-run/list-blocks.sh` + `skills/wp-run/helpers/list-blocks.php` are the
    reference example.
 
 4. **Skill rule** — skill instructions must not embed hardcoded absolute base

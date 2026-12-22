@@ -23,7 +23,7 @@ files that multiple skills can reuse.
 
 Move issue normalization guidance to:
 
-`skills/develop/references/issue-context.md`
+`skills/wp-develop/references/issue-context.md`
 
 The `develop` skill owns and indexes the reference. `feature` and `fix` link to
 the same file and read it only when Jira, Confluence, pasted ticket details, or

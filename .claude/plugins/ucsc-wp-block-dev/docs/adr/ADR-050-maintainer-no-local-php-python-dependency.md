@@ -31,7 +31,7 @@ and applies to **all three test modes** (`php`, `jest`, `e2e`):
   frontend, reaching the host's published 443 via
   `--add-host=wp-dev.ucsc:host-gateway` (no host Chrome). The runner installs the
   container's own linux `node_modules` into a named volume so the host's tree is
-  never used. See `skills/validate/references/run.md` for the canonical commands
+  never used. See `skills/wp-validate/references/run.md` for the canonical commands
   and the reusable host-gateway pattern.
 
 ## Consequences

@@ -53,7 +53,7 @@ ADR files and older three-digit references during migration.
 
 ### E. ADR creation script — new-adr.sh (absorbed from ADR-065)
 
-Maintain `skills/maintainer/scripts/new-adr.sh` to automate ADR creation:
+Maintain `skills/wp-maintainer/scripts/new-adr.sh` to automate ADR creation:
 1. Accepts skill + mode + title (preferred) or slug + title (legacy alias).
 2. Normalizes the slug into a lowercase, hyphen-separated string.
 3. Scans `docs/adr/` (and `retired/`) to resolve the next sequential number,

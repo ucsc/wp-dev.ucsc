@@ -17,14 +17,21 @@ skill's complete `SKILL.md` before acting.
 
 | Skill | Use for |
 | --- | --- |
-| `develop` | Add or modify block code (PHP, template, JS editor, REST, build).<br>- `develop feature` - Defining and implementing new behavior<br>- `develop fix` - Reproducing and repairing defects |
-| `feedback` | Report a bug or suggestion about the plugin's own skills. Collects a note plus session context and delivers it to a configured endpoint/email or saves locally; not for the WordPress feedback block. |
-| `hub` | List all available skills and commands. Use when unsure which skill applies. |
-| `maintainer` | Maintain the plugin itself. Invoke as `/ucsc-wp-block-dev:maintainer` for validation, skill upkeep, ADRs, docs, and release readiness; sub-workflow `maintainer/retrospective` captures session lessons. |
-| `review` | Review a diff, branch, file, PR, or Jira-scoped change for bugs, regressions, security, a11y, and missing tests. |
-| `run` | Launch and drive the plugin in wp-dev.ucsc to see a change working. |
-| `validate` | Create or run automated PHP, Jest, or e2e tests.<br>- `validate php` - Create or run PHP tests<br>- `validate jest` - Create or run Jest tests<br>- `validate e2e` - Create or run end-to-end tests<br>- `validate all` - Run all test suites sequentially in one battery, single-agent |
-| `verify` | Build and run the app to confirm a specific change in the editor or frontend without substituting tests. |
+| `wp-audit` | This skill should be used when the user asks to Audit an entire WordPress repository or find one verified bug; use wp-review for a diff or pull request. |
+| `wp-develop` | Add or modify block code (PHP, template, JS editor, REST, build).<br>- `wp-develop feature` - Defining and implementing new behavior<br>- `wp-develop fix` - Reproducing and repairing defects |
+| `wp-feedback` | Report a bug or suggestion about the plugin's own skills. Collects a note plus session context and delivers it to a configured endpoint/email or saves locally; not for the WordPress feedback block. |
+| `wp-hub` | List all available skills and commands. Use when unsure which skill applies. |
+| `wp-log-analysis` | This skill should be used when the user asks to Summarize a WordPress build, test, Docker, PHP or runtime log and identify the next diagnostic step. |
+| `wp-maintainer` | Maintain the plugin itself. Invoke as `/ucsc-wp-block-dev:wp-maintainer` for validation, skill upkeep, ADRs, docs, and release readiness; sub-workflow `maintainer/retrospective` captures session lessons. |
+| `wp-release` | This skill should be used when the user asks to Report, audit, or integration-test the changes between WordPress release refs. |
+| `wp-review` | Review a diff, branch, file, PR, or Jira-scoped change for bugs, regressions, security, a11y, and missing tests. |
+| `wp-run` | Launch and drive the plugin in wp-dev.ucsc to see a change working. |
+| `wp-security` | This skill should be used when the user asks to Triage WordPress dependency scanner findings and known CVEs with evidence of exposure and applicability. |
+| `wp-spec` | This skill should be used when the user asks to Create, compare, or reconcile a WordPress block specification and its implementation or tests. |
+| `wp-standup` | This skill should be used when the user asks to Prepare an evidence-based WordPress and portfolio stand-up or status from journals, sessions, tickets, pull requests and available service systems. |
+| `wp-user-docs` | This skill should be used when the user asks to Check or prepare WordPress editor and administrator documentation for a requested change. |
+| `wp-validate` | Create or run automated PHP, Jest, or e2e tests.<br>- `wp-validate php` - Create or run PHP tests<br>- `wp-validate jest` - Create or run Jest tests<br>- `wp-validate e2e` - Create or run end-to-end tests<br>- `wp-validate all` - Run all test suites sequentially in one battery, single-agent |
+| `wp-verify` | Build and run the app to confirm a specific change in the editor or frontend without substituting tests. |
 
 For block-specific work, resolve the target through
 `develop/references/targets.md` and read only the selected target reference.

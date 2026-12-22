@@ -8,6 +8,7 @@ Validates the plugin from Claude Code's perspective:
 """
 
 import os
+import json
 import re
 import subprocess
 from pathlib import Path
@@ -22,6 +23,16 @@ SKILLS_DIR = PLUGIN_ROOT / "skills"
 # (<project>/.claude/plugins/ucsc-wp-block-dev). Running from inside the plugin
 # subdir makes `plugin details` report "not found" even though it loads fine.
 PROJECT_ROOT = PLUGIN_ROOT.parents[2]
+
+
+def assert_installed_skill_names(output):
+    for skill in ["wp-hub", "wp-develop", "wp-validate", "wp-review", "wp-run", "wp-verify", "wp-maintainer"]:
+        assert skill in output, f"Core skill '{skill}' missing from plugin details; check the selected plugin source."
+
+
+def test_stale_installed_inventory_fails_instead_of_skipping():
+    with pytest.raises(AssertionError, match="wp-hub"):
+        assert_installed_skill_names("Skills (2) hub, develop")
 
 
 def plugin_details() -> subprocess.CompletedProcess:
@@ -95,6 +106,22 @@ class TestPluginValidate:
 
 class TestPluginDetails:
     @requires_installed
+    def test_installed_plugin_uses_this_checkout(self):
+        result = subprocess.run(
+            ["claude", "plugin", "list", "--json"],
+            capture_output=True, text=True, timeout=30, cwd=str(PROJECT_ROOT),
+        )
+        assert result.returncode == 0, result.stderr
+        enabled = [entry for entry in json.loads(result.stdout)
+                   if entry.get("id", "").startswith("ucsc-wp-block-dev@") and entry.get("enabled")]
+        assert len(enabled) == 1, f"Expected one enabled WordPress plugin, found: {enabled}"
+        source = enabled[0].get("readFromFolder") or enabled[0].get("installPath")
+        assert source and Path(source).resolve() == PLUGIN_ROOT.resolve(), (
+            f"Installed plugin reads {source!r}, not source checkout {PLUGIN_ROOT}; "
+            "select the intended plugin and reload it."
+        )
+
+    @requires_installed
     def test_details_shows_skills(self):
         r = plugin_details()
         assert r.returncode == 0
@@ -103,6 +130,9 @@ class TestPluginDetails:
     @requires_installed
     def test_expected_skill_count(self):
         r = plugin_details()
+        assert "wp-hub" in r.stdout, (
+            "Installed plugin does not expose wp-hub; check its selected source and reload it."
+        )
         m = re.search(r"Skills\s+\((\d+)\)", r.stdout)
         assert m, "Could not find skill count in details output"
         count = int(m.group(1))
@@ -114,8 +144,7 @@ class TestPluginDetails:
     @requires_installed
     def test_core_skills_present(self):
         r = plugin_details()
-        for skill in ["hub", "develop", "validate", "review", "run", "verify", "maintainer"]:
-            assert skill in r.stdout, f"Core skill '{skill}' missing from plugin details"
+        assert_installed_skill_names(r.stdout)
 
     @requires_installed
     def test_no_mcp_or_lsp(self):
@@ -242,6 +271,6 @@ class TestPluginDirLoading:
         )
         assert r.returncode == 0, f"Plugin failed to load: {r.stderr}"
         out = r.stdout.lower()
-        assert any(skill in out for skill in ["develop", "fix", "maintainer", "run"]), (
+        assert any(skill in out for skill in ["wp-develop", "fix", "wp-maintainer", "wp-run"]), (
             f"Plugin loaded but skills not visible in response: {r.stdout[:200]}"
         )

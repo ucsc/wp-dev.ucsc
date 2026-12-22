@@ -21,7 +21,7 @@ Create a top-level `documentation` skill that regenerates Markdown artifacts
 under `skills/documentation/assets/` from canonical plugin sources:
 
 - `README.md` for the main guide.
-- `skills/maintainer/assets/ucsc-wp-block-dev-presentation.md` for the slide
+- `skills/wp-maintainer/assets/ucsc-wp-block-dev-presentation.md` for the slide
   deck source.
 
 The skill owns a deterministic `scripts/regenerate.sh` script. It refreshes

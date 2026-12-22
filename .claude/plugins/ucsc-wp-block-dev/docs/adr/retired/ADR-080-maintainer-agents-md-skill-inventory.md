@@ -40,7 +40,7 @@ The authoritative source remains the live directories under
 `AGENTS.md` must list those live skills and no retired skill names in its
 routing table.
 
-Extend `skills/maintainer/scripts/sync-inventory.sh` so:
+Extend `skills/wp-maintainer/scripts/sync-inventory.sh` so:
 
 1. `--check` reports drift in `AGENTS.md`.
 2. `--write` regenerates the root `AGENTS.md` routing table.

@@ -16,7 +16,7 @@ The presentation source lived at the `wp-dev.ucsc` repository root while its val
 ## Decision
 
 1. The canonical Marp source lives at:
-   `skills/maintainer/assets/ucsc-wp-block-dev-presentation.md`.
+   `skills/wp-maintainer/assets/ucsc-wp-block-dev-presentation.md`.
 2. The repository root must not contain a second copy of the deck.
 3. `.claude/scripts/publish_to_gdoc.py` reads the maintainer-owned asset directly.
 4. The `maintainer` skill exposes a `publish-slides` operation that verifies skills, commands, ADR coverage, and the generated date before publishing.

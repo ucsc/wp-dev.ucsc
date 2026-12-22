@@ -27,7 +27,7 @@ tooling and its naming rules live in one record.
 
 ## Decision
 
-Maintain a creation script at `skills/maintainer/scripts/new-adr.sh` that
+Maintain a creation script at `skills/wp-maintainer/scripts/new-adr.sh` that
 automates ADR creation, and a single naming convention it enforces.
 
 **Creation script (`new-adr.sh`):**

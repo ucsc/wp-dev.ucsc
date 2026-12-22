@@ -39,12 +39,12 @@ Block namespace: `ucscblocks/*` (not `ucsc/*`).
 - [x] Fix 9: Removed non-standard `paths` key from run/SKILL.md frontmatter
 - [x] Fix 10: Added .gitignore
 - [x] Fix 11: Added `paths` to dev/SKILL.md and fix/SKILL.md
-- [x] Fix 12: Added cross-reference to `/ucsc-wp-block-dev:run` at end of fix/SKILL.md
+- [x] Fix 12: Added cross-reference to `/ucsc-wp-block-dev:wp-run` at end of fix/SKILL.md
 - [x] Fix 13: Added MIT LICENSE file
 - [x] Fix 14: Removed `__pycache__/` and `.pytest_cache/` from disk
 - [x] Plugin-validator re-run: PASS, no regressions (2026-06-08)
 - [x] Fixed test cwd bug: `claude plugin details` must run from project root for project-scoped install — added `PROJECT_ROOT`/`plugin_details()` helper in test_plugin_validity.py (2026-06-09)
-- [x] Renamed skills `dev` -> `develop` and `maintain` -> `maintainer` (no alias); updated README, ADR-001/002/003/004/005, and test skill-name lists (2026-06-09)
+- [x] Renamed skills `dev` -> `wp-develop` and `maintain` -> `maintainer` (no alias); updated README, ADR-001/002/003/004/005, and test skill-name lists (2026-06-09)
 - [x] Added `maintainer` to hardcoded skill-name lists in test_plugin_structure.py and test_plugin_validity.py for explicit coverage (2026-06-09)
 - [x] Plugin-validator re-run post-rename: PASS, rename fully consistent (2026-06-09)
 - [x] Skill-reviewer re-run on all 5 skills: all PASS. Applied fixes — develop: §8 REST constructor now uses `add_action('init'/'rest_api_init')`, template wrapper class `wp-block-ucscblocks-block-name`; fix: gated Jest table row on "test script exists"; maintainer: description ("verify ADR index consistency", dropped "hooks") + repo-root cwd note; removed empty run/scripts/ dir (2026-06-09)

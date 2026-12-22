@@ -20,7 +20,7 @@ However, a gap remained: the `validate` skill still required running separate co
 We will introduce a validate driver to run the plugin's automated PHP suite in a
 single token-frugal call. As amended (see below), the driver is **PHP-only**:
 
-1. The script is `skills/validate/validate-php.sh` and takes no subcommands.
+1. The script is `skills/wp-validate/validate-php.sh` and takes no subcommands.
 2. It runs the `ucsc-blocks` PHPUnit suite inside the running wp-dev.ucsc
    WordPress container.
 3. It auto-detects the container (`ucsc-wordpress-wp`, image `wp-devucsc-wp`),

@@ -7,7 +7,7 @@ would sail through. These tests plant a violation in a hermetic fixture tree and
 assert the gate bites, then confirm the clean variant passes.
 
 Both scripts resolve their target directories from their own location, so each
-fixture copies the script into a throwaway skills/maintainer/scripts/ path and
+fixture copies the script into a throwaway skills/wp-maintainer/scripts/ path and
 runs it there.
 """
 
@@ -16,16 +16,16 @@ import subprocess
 from pathlib import Path
 
 PLUGIN_ROOT = Path(__file__).resolve().parent.parent
-SCRIPTS = PLUGIN_ROOT / "skills" / "maintainer" / "scripts"
+SCRIPTS = PLUGIN_ROOT / "skills" / "wp-maintainer" / "scripts"
 REF_CHECKER = SCRIPTS / "check-skill-references.sh"
 ADR_CHECKER = SCRIPTS / "check-adr-implements.py"
 
 
 def _install_checker(src: Path, fixture_root: Path) -> Path:
-    """Copy a gate script into <fixture>/skills/maintainer/scripts/, stripping any
+    """Copy a gate script into <fixture>/skills/wp-maintainer/scripts/, stripping any
     `implements:` marker so the script's own ADR reference can't pollute the
     fixture's resolution. Returns the installed script path."""
-    dst_dir = fixture_root / "skills" / "maintainer" / "scripts"
+    dst_dir = fixture_root / "skills" / "wp-maintainer" / "scripts"
     dst_dir.mkdir(parents=True, exist_ok=True)
     dst = dst_dir / src.name
     lines = [

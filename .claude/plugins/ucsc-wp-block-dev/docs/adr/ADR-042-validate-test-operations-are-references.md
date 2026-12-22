@@ -21,8 +21,8 @@ criteria intake, but their execution details and completion output differ.
 Keep `validate` as the single top-level automated-test entry point. It resolves the
 target, test type, and operation, then loads exactly one operation reference:
 
-- `skills/validate/references/create.md`
-- `skills/validate/references/run.md`
+- `skills/wp-validate/references/create.md`
+- `skills/wp-validate/references/run.md`
 
 `create` owns adding or modifying coverage and emitting check-in text. `run`
 owns executing existing tests and never emits check-in text unless coverage

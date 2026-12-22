@@ -51,7 +51,7 @@ Apply this pattern when:
    without adding routing clarity.
 
 `feature` and `fix` are moved from `skills/feature/` and `skills/fix/` to
-`skills/develop/feature/` and `skills/develop/fix/` as the first application of
+`skills/wp-develop/feature/` and `skills/wp-develop/fix/` as the first application of
 this pattern.
 
 Constraints:

@@ -17,11 +17,11 @@ Date: 2026-06-30
 
 The `run`, `validate`, and `verify` skills are **hardwired to the home-rolled
 `wp-dev.ucsc` Docker Compose stack** (ADR-002). The `run` driver
-([`skills/run/driver.sh`](../../skills/run/driver.sh)) shells out directly to
+([`skills/wp-run/driver.sh`](../../skills/wp-run/driver.sh)) shells out directly to
 `docker compose ...` and `docker compose exec wpcli wp ...`, and the canonical
 URL/host (`https://wp-dev.ucsc/`), credentials, and container/service names are
 baked into the skills (see
-[`skills/run/references/environments.md`](../../skills/run/references/environments.md)).
+[`skills/wp-run/references/environments.md`](../../skills/wp-run/references/environments.md)).
 
 This environment is **not** `@wordpress/env` (wp-env), Local (LocalWP), ddev, or
 WP Engine — it is bespoke. The main reason it was home-rolled: the *Campus
@@ -47,8 +47,8 @@ and implemented in phases:
    - **lifecycle** — how to build/up/down the stack,
    - **WP-CLI invocation** — how to run `wp <command>`,
    - **base URL / host + credentials** — what to build/drive against.
-   Detection lives in `skills/run/lib/detect-environment.sh`; the profile
-   itself is a driver script in `skills/run/drivers/`.
+   Detection lives in `skills/wp-run/lib/detect-environment.sh`; the profile
+   itself is a driver script in `skills/wp-run/drivers/`.
 
 2. **Driver indirection.** `driver.sh` is a router: it resolves the runtime
    (explicit or auto-detected) and dispatches to `drivers/<runtime>.sh`, which
@@ -56,7 +56,7 @@ and implemented in phases:
    `drive <URL>`, `down`, `all`). `drivers/wp-dev-ucsc.sh` carries the original
    behavior verbatim — the default is unchanged. Shared, environment-agnostic
    logic (the headless-Chrome `drive` implementation) lives in
-   `skills/run/lib/drive.sh` so drivers don't duplicate it.
+   `skills/wp-run/lib/drive.sh` so drivers don't duplicate it.
 
 3. **Solve LDAP first (gating constraint) — still open.** Campus Directory's
    LDAP/VPN need is **not** solved in any alternate runtime yet. `wp-env` is
@@ -106,7 +106,7 @@ and implemented in phases:
   `wp-env` and `local` (and likely `wpe` too, until solved); the abstraction adds
   indirection and test surface, mitigated by `drivers/wp-dev-ucsc.sh` preserving
   the original behavior verbatim and a regression suite
-  (`skills/run/test-regression-wp-dev-ucsc.sh`).
+  (`skills/wp-run/test-regression-wp-dev-ucsc.sh`).
 - **Tracking:** a dedicated `wpe` driver remains open; revisit when a
   developer is blocked on it, or when LDAP-in-wp-env/LDAP-in-local becomes
   worth solving.

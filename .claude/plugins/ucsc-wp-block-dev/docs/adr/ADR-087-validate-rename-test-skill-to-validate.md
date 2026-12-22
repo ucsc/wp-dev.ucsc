@@ -23,11 +23,11 @@ several modes (`create`, `run`) and is the automated-test counterpart to the liv
 
 Retire the top-level `test` skill and use `validate` as the top-level skill name.
 
-- Rename `skills/test/` to `skills/validate/`, keep its modes (`create`, `run`)
+- Rename `skills/test/` to `skills/wp-validate/`, keep its modes (`create`, `run`)
   and references (`references/create.md`, `references/run.md`). Menu and hub
   surfaces list those modes as distinct lines: `validate create` and
   `validate run`.
-- The phase driver is `skills/validate/validate-php.sh`.
+- The phase driver is `skills/wp-validate/validate-php.sh`.
 - Update skill frontmatter, references, inventory tables (README, hub, AGENTS.md,
   slide deck via `sync-inventory.sh`), structural tests, and prose in `run` and
   `verify` that pointed at the old `test` skill.
