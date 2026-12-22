@@ -13,7 +13,10 @@
         "name": "UCSC ITS"
       },
       "category": "development",
-      "source": "./plugins/ucsc-wp-block-dev"
+      "source": {
+        "source": "github",
+        "repo": "ucsc/ucsc-wp-block-dev"
+      }
     }
   ]
 }

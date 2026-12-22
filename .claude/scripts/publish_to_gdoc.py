@@ -13,11 +13,10 @@ from pathlib import Path
 # Target paths
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = SCRIPT_DIR.parent.parent
+# The plugin has its own repository; this expects a clone linked as a personal skill.
+PLUGIN_ROOT = Path.home() / ".claude" / "skills" / "ucsc-wp-block-dev"
 SLIDES_PATH = (
-    PROJECT_ROOT
-    / ".claude"
-    / "plugins"
-    / "ucsc-wp-block-dev"
+    PLUGIN_ROOT
     / "skills"
     / "wp-maintainer"
     / "assets"
@@ -107,7 +106,7 @@ def ensure_venv():
     sys.exit(subprocess.call(args))
 
 def get_user_email():
-    manifest_path = PROJECT_ROOT / ".claude" / "plugins" / "ucsc-wp-block-dev" / ".claude-plugin" / "plugin.json"
+    manifest_path = PLUGIN_ROOT / ".claude-plugin" / "plugin.json"
     if manifest_path.exists():
         try:
             data = json.loads(manifest_path.read_text())
