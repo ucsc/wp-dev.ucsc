@@ -102,9 +102,13 @@ building/driving — do not rely on cwd autodetection.
 
 ## The ucsc-wp-block-dev Claude Code plugin
 
-`.claude/plugins/ucsc-wp-block-dev/` is a Claude Code plugin (skills only) that
-encodes the workflows for block development in this repo. Prefer it over
-rediscovering commands:
+[`ucsc-wp-block-dev`](https://github.com/ucsc/ucsc-wp-block-dev) is a Claude Code
+plugin (skills only) that encodes the workflows for block development in this repo.
+It lives in its own repository; this one only points to it. Install it with
+`claude plugin marketplace add ./.claude --scope project`, then
+`claude plugin install ucsc-wp-block-dev@ucsc-wordpress --scope project`, or link a
+clone at `~/.claude/skills/ucsc-wp-block-dev` if you also change it. Do one, not both.
+Prefer it over rediscovering commands (paths below are inside the plugin):
 
 - Skills: `wp-hub` (inventory), `wp-develop` (`feature`/`fix`), `wp-run` (launch & drive),
   `wp-validate` (`php`/`jest`/`e2e`/`all`), `wp-verify`, `wp-review`,
@@ -119,7 +123,7 @@ rediscovering commands:
 - The **block target** (which block to work on) is a persistent session value
   reused across skills; resolution and scripts live under
   `skills/wp-develop/scripts/` and `skills/wp-develop/references/`.
-- Governance is ADR-driven in `.claude/plugins/ucsc-wp-block-dev/docs/adr/`
+- Governance is ADR-driven in the plugin's `docs/adr/`
   (`index.md`), with `implements:` markers tying skills/scripts to ADRs and a
   pytest suite that tests the plugin itself. Run it via
   `skills/wp-maintainer/scripts/run-self-test.sh`.
